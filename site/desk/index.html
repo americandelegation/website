@@ -52,7 +52,7 @@ details[open]>summary::before{content:"–"}
 .thumbs{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
 .thumb{flex:0 0 auto;width:150px;display:grid;gap:6px}
 .thumb img{width:150px;height:auto;border-radius:6px;border:1px solid var(--rule);display:block;background:var(--well)}
-.thumb.vid{width:180px}.thumb video{width:180px;aspect-ratio:9/16;border-radius:6px;border:1px solid var(--rule);display:block;background:#000}
+.archive{margin:28px 0 8px}.archive>summary{cursor:pointer;font-weight:600;color:var(--muted,#5a5f8a);padding:12px 0}.thumb.vid{width:180px}.thumb video{width:180px;aspect-ratio:9/16;border-radius:6px;border:1px solid var(--rule);display:block;background:#000}
 .thumb .acts{display:flex;gap:6px;flex-wrap:wrap}
 .thumb button,.thumb a{font:600 12px var(--body);padding:5px 9px}
 .thumb a{color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:999px}
@@ -90,7 +90,7 @@ select{font:600 13px var(--body);color:var(--ink);background:var(--card);border:
   <span class="count" id="count"></span>
 </div>
 <main id="list"></main>
-<p class="foot">Ticks are saved in this browser only. Finished clips play on their post; tap Save video to download one to your phone.</p>
+<p class="foot">Ticks are saved in this browser only. Finished clips play on their post; tap Save video and choose Save Video.</p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -99,7 +99,7 @@ const NOTES={"2026-11-09":"Launch day","2026-11-12":"Episode 02 drops on a Thurs
 const KEY="ad-calendar-done";let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const toastEl=document.getElementById("toast");let tt;
 function toast(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("on"),1600)}
@@ -110,7 +110,12 @@ async function copyImage(src){
   catch(e){toast("Couldn’t copy. Use Save instead")}}
 let DL=null;
 async function saveFile(src,name){
-  if(!DL){const a=document.createElement("a");a.href=src;a.download=name;document.body.appendChild(a);a.click();a.remove();return}
+  if(!DL){
+    // On a phone, hand the file to the share sheet (Save Video / Save Image) so the app stays open underneath.
+    try{const b=await (await fetch(src)).blob();const f=new File([b],name,{type:b.type||(name.endsWith(".mp4")?"video/mp4":"image/jpeg")});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}
+    catch(e){if(e&&e.name==="AbortError")return}
+    window.open(src,"_blank");return}
   try{const b=await (await fetch(src)).blob();await DL.save({filename:name,data:b});toast("Saved")}
   catch(e){toast(e&&e.code==="declined"?"Not saved":(e&&e.code==="rate_limited"?"One moment, then try again":"Couldn’t save"))}}
 if(window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}
@@ -118,12 +123,16 @@ let filter="all";
 function render(){
   const list=document.getElementById("list");list.textContent="";const t=today();const days={};
   D.forEach((r,i)=>{if(filter!=="all"&&r.how!==filter)return;(days[r.d]=days[r.d]||[]).push([r,i])});
-  Object.keys(days).sort().forEach(day=>{
+  const keys=Object.keys(days).sort(),past=keys.filter(d=>d<t);let arch=null;
+  if(past.length){arch=document.createElement("details");arch.className="archive";arch.innerHTML=`<summary>Earlier posts (${past.length} days)</summary>`;arch.addEventListener("toggle",()=>{if(arch.open&&!arch.dataset.r){arch.dataset.r=1;past.forEach(day=>arch.appendChild(dayEl(day)));count()}})}
+  keys.filter(d=>d>=t).forEach(day=>list.appendChild(dayEl(day)));
+  if(arch)list.appendChild(arch);
+  function dayEl(day){
     const sec=document.createElement("section");sec.className="day";sec.id="d"+day;
     const tags=[];if(day===t)tags.push('<span class="tag today">Today</span>');if(days[day].some(([r])=>/^Ep \d+ out/.test(r.title)))tags.push('<span class="tag">Episode day</span>');
     sec.innerHTML=`<div class="dh"><h2>${fmt(day)}</h2>${tags.join("")}${NOTES[day]?`<span class="note">${NOTES[day]}</span>`:""}</div><div class="items"></div>`;
     const box=sec.querySelector(".items");
-    days[day].forEach(([r,i])=>box.appendChild(post(r,i)));list.appendChild(sec)});
+    days[day].forEach(([r,i])=>box.appendChild(post(r,i)));return sec}
   count()}
 function post(r,i){
   const el=document.createElement("article");el.className="post"+(done[i]?" done":"");

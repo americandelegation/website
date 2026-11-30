@@ -18,7 +18,7 @@ async function token(pw: string): Promise<string> {
   return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-function page(note = ""): string {
+function page(note = "", hint = false): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#192376">
@@ -45,7 +45,7 @@ button{font:inherit;font-weight:700;padding:14px;border:0;border-radius:12px;bac
 <h1>Delegation Desk</h1>
 <p>Credentials, please.</p>
 <input type="password" name="password" autocomplete="current-password" placeholder="Password" required autofocus>
-<p class="hint">Hint: permanent</p>
+${hint ? '<p class="hint">Hint: permanent</p>' : ""}
 <button type="submit">Enter</button>
 <p class="note">${note}</p>
 </form></body></html>`;
@@ -72,10 +72,17 @@ export default async (req: Request, context: Context) => {
           "Cache-Control": "no-store",
           Location: "/desk/",
           "Set-Cookie": `${COOKIE}=${t}; Path=/desk; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
+        // (the miss counter expires on its own within a day)
         },
       });
     }
-    return new Response(page("That password didn't match."), { status: 401, headers: html });
+    // Show the hint after three misses in a row (counted in a short-lived cookie).
+    const m = (req.headers.get("cookie") || "").match(/(?:^|;\s*)ad_desk_miss=(\d+)/);
+    const misses = (m ? +m[1] : 0) + 1;
+    return new Response(page("That password didn't match.", misses >= 3), {
+      status: 401,
+      headers: { ...html, "Set-Cookie": `ad_desk_miss=${misses}; Path=/desk; Max-Age=86400; HttpOnly; Secure; SameSite=Lax` },
+    });
   }
 
   const cookie = (req.headers.get("cookie") || "")
