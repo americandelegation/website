@@ -121,8 +121,8 @@ def render(cfg_path):
     UPCOMING=tuple(int(SOFT[i]*0.55+NAVY[i]*0.45) for i in range(3))
     # Layout fits both Reels and TikTok. Measured on an iPhone TikTok screenshot: tall phones crop ~60 px off each
     # side, the top tabs reach y~215, the button column starts at y~1070 from x~900, and the caption starts at y~1620.
-    # So everything sits between x 75 and 880, centered on CX, with nothing below y 1480.
-    CX=477; AS=480; AX=(CX-AS//2,500,CX+AS//2,500+AS)
+    # So everything sits between x 75 and 880, centered on CX, and stops above the collapsed caption (y~1610).
+    CX=477; AS=560; AX=(CX-AS//2,480,CX+AS//2,480+AS)
     art=Image.open(C['art']).convert('RGB').resize((AS,AS),Image.LANCZOS)
     m=Image.new('L',(AS,AS),0); ImageDraw.Draw(m).rounded_rectangle((0,0,AS-1,AS-1),24,fill=255)
     wm=Image.open(os.path.join(HERE,'wordmark.png')).convert('RGBA'); wm=wm.resize((230,int(230*wm.height/wm.width)),Image.LANCZOS)
@@ -167,10 +167,10 @@ def render(cfg_path):
             prev=[ph for ph in phr if ph[-1]['e']<=t]; p=prev[-1] if prev and t-prev[-1][-1]['e']<0.8 else None
         if p:
             who=p[0]['who']; col=RED if who=='Stafford' else BLUE
-            tw=fP.getlength(who.upper()); d.rounded_rectangle((CX-tw/2-26,1050,CX+tw/2+26,1102),26,fill=col); d.text((CX,1077),who.upper(),font=fP,fill=WHITE,anchor='mm')
+            tw=fP.getlength(who.upper()); d.rounded_rectangle((CX-tw/2-26,1112,CX+tw/2+26,1164),26,fill=col); d.text((CX,1139),who.upper(),font=fP,fill=WHITE,anchor='mm')
             FC=fC; lines=wrap(p,fC,780)
             if len(lines)>2: FC=fC2; lines=wrap(p,fC2,790)
-            LH=96 if FC is fC else 78; y0=1220-(len(lines)-1)*LH/2
+            LH=96 if FC is fC else 78; y0=1300-(len(lines)-1)*LH/2
             for li,ln in enumerate(lines):
                 x0=CX-FC.getlength(' '.join(x['w'] for x in ln))/2
                 for x in ln:
@@ -180,7 +180,7 @@ def render(cfg_path):
         nb=36; bw=12; gap=(740-nb*bw)/(nb-1)
         for b in range(nb):
             k=fi-(nb-1-b); v=rms[k] if 0<=k<N else 0; h=max(8,v*100); x=CX-370+b*(bw+gap)
-            d.rounded_rectangle((x,1400-h/2,x+bw,1400+h/2),6,fill=GOLD if b>=nb-4 else SOFT)
+            d.rounded_rectangle((x,1530-h/2,x+bw,1530+h/2),6,fill=GOLD if b>=nb-4 else SOFT)
         ff.stdin.write(im.tobytes()); LAST=im
     if TAIL:
         T=int(TAIL*FPS)
