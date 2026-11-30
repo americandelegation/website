@@ -69,27 +69,60 @@ select{font:600 13px var(--body);color:var(--ink);background:var(--card);border:
 .post.done{opacity:.55}.post.done .title{text-decoration:line-through}
 .foot{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid var(--rule);padding-top:14px}
 @media (max-width:420px){.top{grid-template-columns:auto 62px minmax(0,1fr);gap:10px}.thumb,.thumb img{width:128px}}
+
+/* Phone pass: navy header, Up next card, big buttons */
+header{border:0;background:#192376;color:#f8f4e8;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) 18px}
+.wrap{padding-top:0}
+.mark{display:flex;gap:5px;margin-bottom:12px}.mark i{height:7px}.mark i:nth-child(1){width:36px;background:#f5313c}.mark i:nth-child(2){width:30px;background:#f8f4e8}.mark i:nth-child(3){width:24px;background:#0397f8}
+header h1{font:800 32px/1 var(--display);margin:0 0 6px;color:#f8f4e8}
+.sub{margin:0;color:#c9cef2;font-size:13.5px}
+body::before{background:#192376}
+#next{margin:16px 0 6px}
+#next:empty{display:none}
+.nexthd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.nexthd b{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.nexthd span{font:500 13px var(--mono);color:var(--muted)}
+#next .post{border:2px solid var(--ink);box-shadow:0 6px 0 -2px var(--ink)}
+.thumbs{display:block}
+.thumb.vid{width:auto;max-width:300px;margin:0 auto}
+.thumb.vid video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#192376 center/cover}
+.thumb{width:auto}
+.thumbs.imgs{display:flex}
+.thumbs.imgs .thumb{width:200px}.thumbs.imgs .thumb img{width:200px}
+.acts{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.acts button,.block h3 button,.alt button{min-height:44px;font:700 14px var(--body)!important;border-radius:12px;padding:10px 12px!important}
+.thumb.vid .acts{grid-template-columns:1fr}
+.save{background:linear-gradient(90deg,var(--well) var(--p,0%),var(--card) var(--p,0%))}
+.save.ready{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.save.loading{font-variant-numeric:tabular-nums}
+.block h3{align-items:center}
+.extra{font-size:13px;color:var(--muted);display:grid;gap:2px}.extra .file{overflow-wrap:anywhere}
+.top{grid-template-columns:auto 66px minmax(0,1fr)}
+.top input{width:24px;height:24px}
+.how{display:grid;gap:10px;margin:32px 0 0}.how>summary{padding:8px 0}
+.how div{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}.how b{display:block}.how span{color:var(--muted);font-size:13.5px}
+.bar button{min-height:36px}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 <div class="wrap">
 <header>
-  <div class="stripe"><i></i><i></i><i></i></div>
-  <h1>Posting calendar</h1>
-  <p class="lede">Every post from launch to the season 1 finale on Monday, December 28. Berlin times first, Eastern underneath. Open a post for its art, caption and alt text.</p>
-  <div class="how">
-    <div><b>Schedule in Instagram</b><span>Reels, feed posts and carousels. Advanced settings › Schedule.</span></div>
-    <div><b class="live">Post from your phone</b><span>Every Story. Add stickers live at their default size, then drag them into the frame.</span></div>
-    <div><b>To make</b><span>Art for that post comes in the batch for its week.</span></div>
-  </div>
+  <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h1>Delegation Desk</h1>
+  <p class="sub">Berlin times first, Eastern underneath.</p>
 </header>
+<section id="next" aria-label="Up next"></section>
 <div class="bar" role="toolbar" aria-label="Filter posts">
   <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
   <button type="button" id="f-ig" data-f="ig" aria-pressed="false">To schedule</button>
   <button type="button" id="f-live" data-f="live" aria-pressed="false">Stories</button>
-  <button type="button" id="f-today" data-f="today">Today</button>
   <span class="count" id="count"></span>
 </div>
 <main id="list"></main>
+<details class="how"><summary>How posting works</summary>
+  <div><b>Schedule in Instagram</b><span>Reels, feed posts and carousels. Advanced settings › Schedule.</span></div>
+  <div><b class="live">Post from your phone</b><span>Every Story. Add stickers live at their default size, then drag them into the frame.</span></div>
+  <div><b>To make</b><span>Art for that post comes in the batch for its week.</span></div>
+</details>
 <p class="foot">Ticks are saved in this browser only. Finished clips play on their post; tap Save video and choose Save Video.</p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -108,12 +141,22 @@ async function copyImage(src){
   try{const blob=new Promise(async(res,rej)=>{try{const img=new Image();img.crossOrigin="anonymous";img.src=src;await img.decode();const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);c.toBlob(b=>b?res(b):rej(),"image/png")}catch(e){rej(e)}});
     await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);toast("Image copied")}
   catch(e){toast("Couldn’t copy. Use Save instead")}}
-let DL=null;const FILES={};
-// iPhone only opens the share sheet straight from a tap, so files are fetched ahead of time
-// (when their Save button scrolls into view) and shared without waiting on the network.
-function prep(src,name){if(!FILES[src])FILES[src]=fetch(src).then(r=>r.blob()).then(b=>{const f=new File([b],name,{type:b.type||(name.endsWith(".mp4")?"video/mp4":"image/jpeg")});FILES[src].file=f;return f});return FILES[src]}
-const seen=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);prep(e.target.dataset.src,e.target.dataset.name).catch(()=>{})}}),{rootMargin:"600px"}):null;
-function watch(btn,src,name){btn.dataset.src=src;btn.dataset.name=name;if(seen)seen.observe(btn)}
+let DL=null;const FILES={},PROG={};
+// iPhone only opens the share sheet straight from a tap, so files load ahead of time
+// (when their Save button scrolls near the screen) and the button fills up as they load.
+function paint(src){const st=PROG[src];if(!st)return;
+  document.querySelectorAll("button.save").forEach(b=>{if(b.dataset.src!==src)return;const pct=Math.round(st.p*100);
+    b.style.setProperty("--p",pct+"%");b.classList.toggle("loading",!st.ok);b.classList.toggle("ready",!!st.ok);
+    b.textContent=st.err?b.dataset.label:(st.ok?b.dataset.label:(st.len?`Loading ${pct}%`:"Loading…"))})}
+function prep(src,name){if(FILES[src])return FILES[src];const st=PROG[src]={p:0};
+  const type=name.endsWith(".mp4")?"video/mp4":"image/jpeg";
+  const pr=FILES[src]=(async()=>{const r=await fetch(src);if(!r.ok)throw new Error(r.status);st.len=+r.headers.get("content-length")||0;let parts=[];
+    if(st.len&&r.body&&r.body.getReader){const rd=r.body.getReader();let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;st.p=Math.min(got/st.len,.99);paint(src)}}
+    else parts=[await r.arrayBuffer()];
+    const f=new File(parts,name,{type});pr.file=f;st.p=1;st.ok=1;paint(src);return f})();
+  pr.catch(()=>{st.err=1;delete FILES[src];paint(src)});paint(src);return pr}
+const seen=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);if(!DL)prep(e.target.dataset.src,e.target.dataset.name).catch(()=>{})}}),{rootMargin:"600px"}):null;
+function watch(btn,src,name){btn.classList.add("save");btn.dataset.src=src;btn.dataset.name=name;btn.dataset.label=btn.textContent;if(PROG[src])paint(src);if(seen)seen.observe(btn)}
 function saveFile(src,name){
   if(DL){(async()=>{try{const b=await (await fetch(src)).blob();await DL.save({filename:name,data:b});toast("Saved")}
     catch(e){toast(e&&e.code==="declined"?"Not saved":(e&&e.code==="rate_limited"?"One moment, then try again":"Couldn’t save"))}})();return}
@@ -123,6 +166,13 @@ function saveFile(src,name){
   if(!f&&navigator.canShare){toast("Getting it ready…");p.then(()=>toast("Ready. Tap Save again")).catch(()=>toast("Couldn’t load the file"));return}
   const a=document.createElement("a");a.href=src;a.download=name;document.body.appendChild(a);a.click();a.remove()}
 if(window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}
+const nowKey=()=>{const o=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return `${o.year}-${o.month}-${o.day} ${o.hour}:${o.minute}`};
+const mins=k=>{const [d,t]=k.split(" ");return Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10),+t.slice(0,2),+t.slice(3,5))/6e4};
+function until(k){const m=mins(k)-mins(nowKey());const a=Math.abs(m),h=Math.floor(a/60),mm=a%60;const txt=(h?`${h} h `:"")+`${mm} min`;return m>=0?`in ${txt}`:`${txt} ago`}
+function drawNext(){const box=document.getElementById("next");box.textContent="";const n=nowKey(),soon=mins(n)-180;
+  let pick=-1;D.forEach((r,i)=>{if(pick<0&&!done[i]&&mins(r.d+" "+r.t)>=soon)pick=i});
+  if(pick<0)return;const r=D[pick];const hd=document.createElement("div");hd.className="nexthd";
+  hd.innerHTML=`<b>Up next${r.d===today()?"":" · "+fmt(r.d)}</b><span data-k="${r.d} ${r.t}">${until(r.d+" "+r.t)}</span>`;box.appendChild(hd);box.appendChild(post(r,pick,true))}
 let filter="all";
 function render(){
   const list=document.getElementById("list");list.textContent="";const t=today();const days={};
@@ -137,22 +187,22 @@ function render(){
     sec.innerHTML=`<div class="dh"><h2>${fmt(day)}</h2>${tags.join("")}${NOTES[day]?`<span class="note">${NOTES[day]}</span>`:""}</div><div class="items"></div>`;
     const box=sec.querySelector(".items");
     days[day].forEach(([r,i])=>box.appendChild(post(r,i)));return sec}
-  count()}
-function post(r,i){
+  drawNext();count()}
+function post(r,i,big){
   const el=document.createElement("article");el.className="post"+(done[i]?" done":"");
   const has=r.v.length||r.stick;
   el.innerHTML=`<div class="top"><input type="checkbox" id="c${i}" ${done[i]?"checked":""} aria-label="Posted: ${esc(r.title)}">
    <div class="t">${r.t}${r.et?`<small>${r.et} ET</small>`:""}</div>
    <div class="what"><div class="row"><span class="chip ${r.k}">${r.k}</span><span class="title">${esc(r.title)}</span>${r.todo?'<span class="todo">To make</span>':""}</div>
-   <div class="meta">${r.look?`<span>Look: ${esc(r.look)}</span>`:""}<span class="${r.how==="live"?"live":""}">${r.how==="live"?"Post from your phone":"Schedule in Instagram"}</span>${r.file?`<span class="file">${esc(r.file)}</span>`:""}</div>
-   ${has?`<details class="open"><summary>${r.k==="Story"?"Art and sticker":(r.v[0]&&r.v[0].vid?"Clip and caption":"Art, caption and alt text")}</summary><div class="body"></div></details>`:""}</div></div>`;
-  el.querySelector("input").addEventListener("change",e=>{if(e.target.checked)done[i]=1;else delete done[i];save();el.classList.toggle("done",e.target.checked);count()});
-  if(has){const body=el.querySelector(".body");let vi=0;
+   <div class="meta"><span class="${r.how==="live"?"live":""}">${r.how==="live"?"Post from your phone":"Schedule in Instagram"}</span></div>
+   ${has?`<details class="open"${big?" open":""}><summary>${r.k==="Story"?"Art and sticker":(r.v[0]&&r.v[0].vid?"Clip and caption":"Art, caption and alt text")}</summary><div class="body"></div></details>`:""}</div></div>`;
+  el.querySelector("input").addEventListener("change",e=>{if(e.target.checked)done[i]=1;else delete done[i];save();render()});
+  if(has){el.appendChild(el.querySelector("details"));const body=el.querySelector(".body");let vi=0;
     const draw=()=>{const v=r.v[vi];body.textContent="";
       if(r.v.length>1){const lab=document.createElement("label");lab.className="sticker";lab.innerHTML=`Version <select id="s${i}">${r.v.map((x,j)=>`<option value="${j}" ${j===vi?"selected":""}>${esc(x.label)}</option>`).join("")}</select>`;lab.querySelector("select").addEventListener("change",e=>{vi=+e.target.value;draw()});body.appendChild(lab)}
       if(v&&v.vid){const th=document.createElement("div");th.className="thumbs";const d=document.createElement("div");d.className="thumb vid";
-        d.innerHTML=`<video src="${v.vid}" controls playsinline preload="metadata"></video><div class="acts"><button type="button">Save video</button></div>`;{const sb=d.querySelector("button");watch(sb,v.vid,r.file||"clip.mp4");sb.addEventListener("click",()=>saveFile(v.vid,r.file||"clip.mp4"))}th.appendChild(d);body.appendChild(th)}
-      if(v&&v.img.length){const th=document.createElement("div");th.className="thumbs";
+        d.innerHTML=`<video src="${v.vid}" poster="${v.vid.replace(/\.mp4$/,".jpg")}" controls playsinline preload="none"></video><div class="acts"><button type="button">Save video</button></div>`;{const sb=d.querySelector("button");watch(sb,v.vid,r.file||"clip.mp4");sb.addEventListener("click",()=>saveFile(v.vid,r.file||"clip.mp4"))}th.appendChild(d);body.appendChild(th)}
+      if(v&&v.img.length){const th=document.createElement("div");th.className="thumbs imgs";
         v.img.forEach((k,j)=>{const src=`img/${k}.jpg`;const d=document.createElement("div");d.className="thumb";
           d.innerHTML=`<img src="${src}" alt="${esc((v.alt[j]||r.title))}" loading="lazy"><div class="acts"><button type="button">Copy image</button><button type="button">Save</button></div>`;
           const bs=d.querySelectorAll("button");bs[0].addEventListener("click",()=>copyImage(src));watch(bs[1],src,k+".jpg");bs[1].addEventListener("click",()=>saveFile(src,k+".jpg"));th.appendChild(d)});body.appendChild(th)}
@@ -162,14 +212,15 @@ function post(r,i){
         const box=b.querySelector(".alts");
         v.alt.forEach((a,j)=>{const row=document.createElement("div");row.className="alt";row.innerHTML=`<div>${v.alt.length>1?`<b>Slide ${j+1}</b>`:""}<span></span></div><button type="button">Copy</button>`;row.querySelector("span").textContent=a;row.querySelector("button").addEventListener("click",()=>copyText(a,v.alt.length>1?`Slide ${j+1} alt text`:"Alt text"));box.appendChild(row)});
         const all=b.querySelector("h3 button");if(all)all.addEventListener("click",()=>copyText(v.alt.map((a,j)=>`Slide ${j+1}: ${a}`).join("\n"),"Alt text"));
-        body.appendChild(b)}};
+        body.appendChild(b)}
+      if(r.look||r.file){const x=document.createElement("div");x.className="extra";x.innerHTML=(r.look?`<span>Look: ${esc(r.look)}</span>`:"")+(r.file?`<span class="file">${esc(r.file)}</span>`:"");body.appendChild(x)}};
     draw()}
   return el}
 function count(){const v=[...document.querySelectorAll("#list .top input")];document.getElementById("count").textContent=`${v.filter(x=>x.checked).length} of ${v.length} posted`}
 document.querySelectorAll(".bar button").forEach(b=>b.addEventListener("click",()=>{
   if(b.dataset.f==="today"){const t=today();const el=document.getElementById("d"+t)||[...document.querySelectorAll(".day")].find(s=>s.id.slice(1)>=t);if(el)el.scrollIntoView({block:"start"});return}
   filter=b.dataset.f;document.querySelectorAll(".bar button[aria-pressed]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render()}));
-render();
+render();setInterval(()=>{const s=document.querySelector(".nexthd span");if(s)s.textContent=until(s.dataset.k)},60000);
 </script>
 
 </body></html>
