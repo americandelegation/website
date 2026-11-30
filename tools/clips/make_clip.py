@@ -72,7 +72,21 @@ def render(cfg_path):
         ba=subprocess.run(['ffmpeg','-v','error','-i',bump,'-vn','-f','s16le','-ac','2','-ar',str(sr),'-'],capture_output=True,check=True).stdout
         ba=np.frombuffer(ba,np.int16).reshape(-1,2).astype(np.float32)*float(C.get('bumper_gain',1.0))
         OV=int(0.4*sr)   # music and morph start under the clip's last 0.4 s, so the sound never drops out
-        out_a=np.zeros((len(st)-OV+len(ba),2),np.float32); out_a[:len(st)]+=st; out_a[len(st)-OV:]+=ba; st=out_a
+        Tb=len(st)-OV    # sample where the bumper starts
+        if C.get('bed'):
+            # Music bed: the outro track runs quietly under the clip and rises into the bumper. The bumper's own
+            # audio is the last 6 s of this track, from bed_join seconds in, so the join lines up with the animation.
+            bd=subprocess.run(['ffmpeg','-v','error','-i',C['bed'],'-f','s16le','-ac','2','-ar',str(sr),'-'],capture_output=True,check=True).stdout
+            bd=np.frombuffer(bd,np.int16).reshape(-1,2).astype(np.float32)*10**(float(C.get('bed_level_db',-6.7))/20)   # match the bumper's mix level
+            J=int(float(C.get('bed_join',24.91))*sr); total=Tb+len(ba)
+            bed=np.zeros((total,2),np.float32); start=J-Tb
+            src0=max(start,0); dst0=src0-start; n_=min(len(bd)-src0,total-dst0); bed[dst0:dst0+n_]=bd[src0:src0+n_]
+            g=np.full(total,10**(float(C.get('bed_db',-21))/20),np.float32)
+            ramp=int(0.6*sr); g[Tb-ramp:Tb]=np.linspace(g[0],1,ramp); g[Tb:]=1
+            fi_=int(1.0*sr); g[dst0:dst0+fi_]*=np.linspace(0,1,fi_)
+            out_a=np.zeros((total,2),np.float32); out_a[:len(st)]+=st; out_a+=bed*g[:,None]; st=out_a
+        else:
+            out_a=np.zeros((len(st)-OV+len(ba),2),np.float32); out_a[:len(st)]+=st; out_a[len(st)-OV:]+=ba; st=out_a
     tmpwav=C['out']+'.wav'; wavfile.write(tmpwav,sr,np.clip(st,-32768,32767).astype(np.int16))
     def mapt(x):
         for s,e,o in off:
