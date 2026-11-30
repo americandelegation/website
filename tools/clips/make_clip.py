@@ -65,7 +65,15 @@ def render(cfg_path):
         clip=np.concatenate([clip[:-xf],clip[-xf:]*np.cos(r)+seg[:xf]*np.sin(r),seg[xf:]])
     f=int(.04*sr); clip[:f]*=np.linspace(0,1,f); FO=float(C.get('fadeout',0.6)); clip[-int(FO*sr):]*=np.linspace(1,0,int(FO*sr))
     dur=len(clip)/sr; TAIL=0.8 if C.get('bumper') else 0
-    tmpwav=C['out']+'.wav'; wavfile.write(tmpwav,sr,np.clip(np.concatenate([clip,np.zeros(int(TAIL*sr),np.float32)]),-32768,32767).astype(np.int16))
+    st=np.stack([clip,clip],1)
+    if C.get('bumper'):
+        bump=C['out']+'.bumper.mp4'
+        subprocess.run(['ffmpeg','-v','error','-y','-i',C['bumper'],'-vf','scale=1080:1920:flags=lanczos,fps=30,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','16','-c:a','aac','-b:a','192k','-ar',str(sr),'-ac','2',bump],check=True)
+        ba=subprocess.run(['ffmpeg','-v','error','-i',bump,'-vn','-f','s16le','-ac','2','-ar',str(sr),'-'],capture_output=True,check=True).stdout
+        ba=np.frombuffer(ba,np.int16).reshape(-1,2).astype(np.float32)*float(C.get('bumper_gain',1.0))
+        OV=int(0.4*sr)   # music and morph start under the clip's last 0.4 s, so the sound never drops out
+        out_a=np.zeros((len(st)-OV+len(ba),2),np.float32); out_a[:len(st)]+=st; out_a[len(st)-OV:]+=ba; st=out_a
+    tmpwav=C['out']+'.wav'; wavfile.write(tmpwav,sr,np.clip(st,-32768,32767).astype(np.int16))
     def mapt(x):
         for s,e,o in off:
             if s-0.05<=x<=e+0.05: return o+x-s
@@ -94,19 +102,26 @@ def render(cfg_path):
             t=TTFont(os.path.join(SITE,'img','fonts',n+'.woff2')); t.flavor=None; t.save(os.path.join(fonts,n+'.ttf'))
     EP=os.path.join(fonts,'epilogue-var.ttf'); PS=os.path.join(fonts,'public-sans-var.ttf')
     fH=F(EP,92,800); fC=F(EP,80,750); fC2=F(EP,64,750); fK=F(PS,34,600); fP=F(PS,30,700); fF=F(PS,32,500)
-    NAVY=(16,23,79); RED=(245,49,60); BLUE=(3,151,248); GOLD=(242,193,78); WHITE=(255,255,255); MUTED=(170,182,235)
+    # Brand tokens from site.css: navy #192376, deep #0E1450, red #F5313C, blue #0397F8, gold #C69731, soft #C9CEF2
+    NAVY=(25,35,118); DEEP=(14,20,80); RED=(245,49,60); BLUE=(3,151,248); GOLD=(198,151,49); WHITE=(255,255,255); SOFT=(201,206,242); MUTED=SOFT
+    UPCOMING=tuple(int(SOFT[i]*0.55+NAVY[i]*0.45) for i in range(3))
     art=Image.open(C['art']).convert('RGB').resize((600,600),Image.LANCZOS)
     m=Image.new('L',(600,600),0); ImageDraw.Draw(m).rounded_rectangle((0,0,599,599),28,fill=255)
     wm=Image.open(os.path.join(HERE,'wordmark.png')).convert('RGBA'); wm=wm.resize((300,int(300*wm.height/wm.width)),Image.LANCZOS)
-    base=Image.new('RGB',(W,H),NAVY); d=ImageDraw.Draw(base)
-    d.rectangle((0,0,W//3,12),fill=RED); d.rectangle((W//3,0,2*W//3,12),fill=(30,40,120)); d.rectangle((2*W//3,0,W,12),fill=BLUE)
+    base=Image.new('RGB',(W,H),NAVY)
+    wav=Image.new('RGBA',(W*2,H*2),(0,0,0,0)); wd=ImageDraw.Draw(wav)   # the bumper's wave pattern, drawn at 2x for smooth lines
+    for k in range(-12,30):
+        pts=[(x,(k*190)+120*np.sin(2*np.pi*x/1700)-0.42*x+600) for x in range(0,W*2+20,10)]
+        wd.line(pts,fill=(255,255,255,20),width=4)
+    base=Image.alpha_composite(base.convert('RGBA'),wav.resize((W,H),Image.LANCZOS)).convert('RGB'); d=ImageDraw.Draw(base)
+    d.rectangle((0,0,W//3,12),fill=RED); d.rectangle((W//3,0,2*W//3,12),fill=DEEP); d.rectangle((2*W//3,0,W,12),fill=BLUE)
     d.text((W//2,128),C['kicker'],font=fK,fill=MUTED,anchor='mm')
     for i,l in enumerate(C['head']): d.text((W//2,230+i*100),l,font=fH,fill=WHITE,anchor='mm')
     sh=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle((240,470,840,1070),28,fill=(0,0,0,150)); sh=sh.filter(ImageFilter.GaussianBlur(24))
     base=Image.alpha_composite(base.convert('RGBA'),sh).convert('RGB'); base.paste(art,(240,450),m); d=ImageDraw.Draw(base)
     base.paste(wm,((W-wm.width)//2,1745),wm)
     d.text((W//2,1745+wm.height+44),'Full episode wherever you get podcasts',font=fF,fill=MUTED,anchor='mm')
-    N=int(dur*FPS)+1; hop=sr//FPS
+    N=int(dur*FPS)+1; hop=sr//FPS; NV=N-(int(0.4*FPS) if C.get('bumper') else 0)   # video frames before the morph
     rms=np.array([np.sqrt(np.mean(clip[i*hop:(i+1)*hop]**2)+1e-9) if i*hop<len(clip) else 0 for i in range(N)]); rms=np.clip(rms/np.percentile(rms,97),0,1)
     def wrap(ws,font,maxw):
         L=lambda xs: font.getlength(' '.join(y['w'] for y in xs))
@@ -126,7 +141,7 @@ def render(cfg_path):
     body=C['out']+'.body.mp4'
     ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',tmpwav,'-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest',body],stdin=subprocess.PIPE)
     LAST=base
-    for fi in range(N):
+    for fi in range(NV):
         t=fi/FPS; im=base.copy(); d=ImageDraw.Draw(im); p=None
         for ph in phr:
             if ph[0]['s']-0.15<=t<=ph[-1]['e']+0.35: p=ph
@@ -142,38 +157,42 @@ def render(cfg_path):
                 x0=W/2-FC.getlength(' '.join(x['w'] for x in ln))/2
                 for x in ln:
                     on=x['s']-0.05<=t
-                    d.text((x0,y0+li*LH),x['w'],font=FC,fill=GOLD if (on and t<=x['e']+0.1) else (WHITE if on else (120,132,200)),anchor='lm')
+                    d.text((x0,y0+li*LH),x['w'],font=FC,fill=GOLD if (on and t<=x['e']+0.1) else (WHITE if on else UPCOMING),anchor='lm')
                     x0+=FC.getlength(x['w']+' ')
         nb=44; bw=12; gap=(920-nb*bw)/(nb-1)
         for b in range(nb):
             k=fi-(nb-1-b); v=rms[k] if 0<=k<N else 0; h=max(8,v*120); x=80+b*(bw+gap)
-            d.rounded_rectangle((x,1590-h/2,x+bw,1590+h/2),6,fill=GOLD if b>=nb-4 else (200,210,255))
+            d.rounded_rectangle((x,1590-h/2,x+bw,1590+h/2),6,fill=GOLD if b>=nb-4 else SOFT)
         ff.stdin.write(im.tobytes()); LAST=im
     if TAIL:
-        bump=C['out']+'.bumper.mp4'
-        subprocess.run(['ffmpeg','-v','error','-y','-i',C['bumper'],'-vf','scale=1080:1920:flags=lanczos,fps=30,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','18','-c:a','aac','-b:a','192k','-ar','44100','-ac','2',bump],check=True)
-        b0f=C['out']+'.b0.png'; subprocess.run(['ffmpeg','-v','error','-y','-i',bump,'-frames:v','1',b0f],check=True)
-        b0=Image.open(b0f).convert('RGB'); arr=np.array(b0).astype(int)
+        T=int(TAIL*FPS)
+        rd=subprocess.Popen(['ffmpeg','-v','error','-i',bump,'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+        frame=lambda: Image.frombytes('RGB',(W,H),rd.stdout.read(W*H*3))
+        b0=frame(); arr=np.array(b0).astype(int)
         mm=(arr[:,:,0]>225)&(arr[:,:,1]>220)&(arr[:,:,2]>200); ys,xs=np.where(mm); bx=(xs.min(),ys.min(),xs.max(),ys.max())
         fl=np.array(b0).astype(np.float32); colr=np.concatenate([fl[100:bx[1]-20].reshape(-1,3),fl[bx[3]+40:H-100].reshape(-1,3)]).mean(0)
         bgA=fl.copy(); bgA[bx[1]-16:bx[3]+20,max(bx[0]-15,0):min(bx[2]+16,W)]=colr
         bgI=Image.fromarray(bgA.astype(np.uint8)); mk=Image.new('L',(W,H),0); ImageDraw.Draw(mk).rectangle((0,bx[1]-36,W,bx[3]+40),fill=255)
         B0BG=Image.composite(bgI.filter(ImageFilter.GaussianBlur(14)),bgI,mk.filter(ImageFilter.GaussianBlur(10)))
-        card=b0.crop(bx); ax=(240,450,840,1050); T=int(TAIL*FPS)
-        for k in range(1,T+1):
-            e=(k/T)**2*(3-2*k/T); bg=Image.blend(LAST,B0BG,min(1,e*1.6))
+        ax=(240,450,840,1050); bf=b0
+        for k in range(T):
+            if k: bf=frame()
+            p=(k+1)/T; e=p*p*(3-2*p); bg=Image.blend(LAST,B0BG,min(1,e*1.6))
             r=[ax[j]+(bx[j]-ax[j])*e for j in range(4)]; w=int(r[2]-r[0]); h=int(r[3]-r[1])
-            face=Image.blend(art.resize((w,h),Image.LANCZOS),card.resize((w,h),Image.LANCZOS),min(1,max(0,(e-0.15)/0.7)))
+            face=Image.blend(art.resize((w,h),Image.LANCZOS),bf.crop(bx).resize((w,h),Image.LANCZOS),min(1,max(0,(e-0.15)/0.7)))
             mk2=Image.new('L',(w,h),0); ImageDraw.Draw(mk2).rounded_rectangle((0,0,w-1,h-1),int(28-18*e),fill=255)
             fr=bg.copy(); fr.paste(face,(int(r[0]),int(r[1])),mk2); ff.stdin.write(fr.tobytes())
+        while True:
+            buf=rd.stdout.read(W*H*3)
+            if len(buf)<W*H*3: break
+            ff.stdin.write(buf)
+        rd.wait()
     ff.stdin.close(); ff.wait()
     out=C['out']+'.mp4'
-    if TAIL:
-        subprocess.run(['ffmpeg','-v','error','-y','-i',body,'-i',bump,'-filter_complex','[0:a]aformat=sample_rates=44100:channel_layouts=stereo[a0];[1:a]aformat=sample_rates=44100:channel_layouts=stereo[a1];[0:v][a0][1:v][a1]concat=n=2:v=1:a=1[v][a]','-map','[v]','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',out+'.part.mp4'],check=True)
-        os.replace(out+'.part.mp4',out)
-        for x in [bump,b0f,body]: os.remove(x)
-    else: os.replace(body,out)
-    os.remove(tmpwav); print('wrote',out,round(dur+TAIL+(6 if TAIL else 0),1),'s')
+    subprocess.run(['ffmpeg','-v','error','-y','-i',body,'-c','copy','-movflags','+faststart',out],check=True)
+    os.remove(body)
+    if TAIL: os.remove(bump)
+    os.remove(tmpwav); print('wrote',out)
 
 if __name__=='__main__':
     cmd=sys.argv[1]
