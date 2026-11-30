@@ -108,16 +108,20 @@ async function copyImage(src){
   try{const blob=new Promise(async(res,rej)=>{try{const img=new Image();img.crossOrigin="anonymous";img.src=src;await img.decode();const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);c.toBlob(b=>b?res(b):rej(),"image/png")}catch(e){rej(e)}});
     await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);toast("Image copied")}
   catch(e){toast("Couldn’t copy. Use Save instead")}}
-let DL=null;
-async function saveFile(src,name){
-  if(!DL){
-    // On a phone, hand the file to the share sheet (Save Video / Save Image) so the app stays open underneath.
-    try{const b=await (await fetch(src)).blob();const f=new File([b],name,{type:b.type||(name.endsWith(".mp4")?"video/mp4":"image/jpeg")});
-      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}
-    catch(e){if(e&&e.name==="AbortError")return}
-    window.open(src,"_blank");return}
-  try{const b=await (await fetch(src)).blob();await DL.save({filename:name,data:b});toast("Saved")}
-  catch(e){toast(e&&e.code==="declined"?"Not saved":(e&&e.code==="rate_limited"?"One moment, then try again":"Couldn’t save"))}}
+let DL=null;const FILES={};
+// iPhone only opens the share sheet straight from a tap, so files are fetched ahead of time
+// (when their Save button scrolls into view) and shared without waiting on the network.
+function prep(src,name){if(!FILES[src])FILES[src]=fetch(src).then(r=>r.blob()).then(b=>{const f=new File([b],name,{type:b.type||(name.endsWith(".mp4")?"video/mp4":"image/jpeg")});FILES[src].file=f;return f});return FILES[src]}
+const seen=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);prep(e.target.dataset.src,e.target.dataset.name).catch(()=>{})}}),{rootMargin:"600px"}):null;
+function watch(btn,src,name){btn.dataset.src=src;btn.dataset.name=name;if(seen)seen.observe(btn)}
+function saveFile(src,name){
+  if(DL){(async()=>{try{const b=await (await fetch(src)).blob();await DL.save({filename:name,data:b});toast("Saved")}
+    catch(e){toast(e&&e.code==="declined"?"Not saved":(e&&e.code==="rate_limited"?"One moment, then try again":"Couldn’t save"))}})();return}
+  const p=prep(src,name),f=p.file;
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+    navigator.share({files:[f]}).catch(e=>{if(e&&e.name!=="AbortError")toast("Tap Save again")});return}
+  if(!f&&navigator.canShare){toast("Getting it ready…");p.then(()=>toast("Ready. Tap Save again")).catch(()=>toast("Couldn’t load the file"));return}
+  const a=document.createElement("a");a.href=src;a.download=name;document.body.appendChild(a);a.click();a.remove()}
 if(window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}
 let filter="all";
 function render(){
@@ -147,11 +151,11 @@ function post(r,i){
     const draw=()=>{const v=r.v[vi];body.textContent="";
       if(r.v.length>1){const lab=document.createElement("label");lab.className="sticker";lab.innerHTML=`Version <select id="s${i}">${r.v.map((x,j)=>`<option value="${j}" ${j===vi?"selected":""}>${esc(x.label)}</option>`).join("")}</select>`;lab.querySelector("select").addEventListener("change",e=>{vi=+e.target.value;draw()});body.appendChild(lab)}
       if(v&&v.vid){const th=document.createElement("div");th.className="thumbs";const d=document.createElement("div");d.className="thumb vid";
-        d.innerHTML=`<video src="${v.vid}" controls playsinline preload="metadata"></video><div class="acts"><button type="button">Save video</button></div>`;d.querySelector("button").addEventListener("click",()=>saveFile(v.vid,r.file||"clip.mp4"));th.appendChild(d);body.appendChild(th)}
+        d.innerHTML=`<video src="${v.vid}" controls playsinline preload="metadata"></video><div class="acts"><button type="button">Save video</button></div>`;{const sb=d.querySelector("button");watch(sb,v.vid,r.file||"clip.mp4");sb.addEventListener("click",()=>saveFile(v.vid,r.file||"clip.mp4"))}th.appendChild(d);body.appendChild(th)}
       if(v&&v.img.length){const th=document.createElement("div");th.className="thumbs";
         v.img.forEach((k,j)=>{const src=`img/${k}.jpg`;const d=document.createElement("div");d.className="thumb";
           d.innerHTML=`<img src="${src}" alt="${esc((v.alt[j]||r.title))}" loading="lazy"><div class="acts"><button type="button">Copy image</button><button type="button">Save</button></div>`;
-          const bs=d.querySelectorAll("button");bs[0].addEventListener("click",()=>copyImage(src));bs[1].addEventListener("click",()=>saveFile(src,k+".jpg"));th.appendChild(d)});body.appendChild(th)}
+          const bs=d.querySelectorAll("button");bs[0].addEventListener("click",()=>copyImage(src));watch(bs[1],src,k+".jpg");bs[1].addEventListener("click",()=>saveFile(src,k+".jpg"));th.appendChild(d)});body.appendChild(th)}
       if(r.stick){const s=document.createElement("div");s.className="sticker";s.innerHTML=`<b>On the phone:</b> ${esc(r.stick)}`;body.appendChild(s)}
       if(v&&v.cap){const b=document.createElement("div");b.className="block";b.innerHTML=`<h3><span>Caption</span><button type="button">Copy caption</button></h3><pre></pre>`;b.querySelector("pre").textContent=v.cap;b.querySelector("button").addEventListener("click",()=>copyText(v.cap,"Caption"));body.appendChild(b)}
       if(v&&v.alt.length){const b=document.createElement("div");b.className="block";b.innerHTML=`<h3><span>Alt text</span>${v.alt.length>1?'<button type="button">Copy all</button>':""}</h3><div class="alts"></div>`;
