@@ -1,0 +1,44 @@
+{
+ "out": "/tmp/claude-0/-home-claude/0412599c-f9d9-5543-814a-5499cf7497bf/scratchpad/clip/test/Ep 07 Heroes - Clip - Stick figure 1080x1920",
+ "head": [
+  "Let's talk about",
+  "the stick figure"
+ ],
+ "fadeout": 0.5,
+ "cuts": [
+  [
+   1832.56,
+   1850.9
+  ]
+ ],
+ "who": [
+  [
+   1800,
+   1848.0,
+   "Stafford"
+  ],
+  [
+   1848.0,
+   1849.0,
+   "John"
+  ],
+  [
+   1849.0,
+   1950,
+   "Stafford"
+  ]
+ ],
+ "fix": {
+  "do's": "douze"
+ },
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 2160x3840.mp4",
+ "audio": "/mnt/user-data/uploads/riverside_ep07__heroes_-_srj_edit_american_delegation.wav",
+ "art": "/home/claude/website/site/img/heroes.jpg",
+ "kicker": "EPISODE 07  ·  HEROES",
+ "words": [
+  "ep07/words-words.json",
+  "ep07/words-broadway.json",
+  "ep07/words-hot.json",
+  "ep07/words-stick.json"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "out": "/tmp/claude-0/-home-claude/0412599c-f9d9-5543-814a-5499cf7497bf/scratchpad/clip/test/Ep 07 Heroes - Clip - Ban the floor 1080x1920",
+ "head": [
+  "The staging trick",
+  "we'd ban forever"
+ ],
+ "fadeout": 0.6,
+ "cuts": [
+  [
+   50.46,
+   55.45
+  ],
+  [
+   97.92,
+   103.92
+  ],
+  [
+   119.06,
+   138.4
+  ]
+ ],
+ "who": [
+  [
+   0,
+   999,
+   "Stafford"
+  ]
+ ],
+ "fix": {
+  "Beyonce": "Beyoncé",
+  "Jon.": "John."
+ },
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 2160x3840.mp4",
+ "audio": "/mnt/user-data/uploads/riverside_ep07__heroes_-_srj_edit_american_delegation.wav",
+ "art": "/home/claude/website/site/img/heroes.jpg",
+ "kicker": "EPISODE 07  ·  HEROES",
+ "words": [
+  "ep07/words-words.json",
+  "ep07/words-broadway.json",
+  "ep07/words-hot.json",
+  "ep07/words-stick.json"
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "out": "/tmp/claude-0/-home-claude/0412599c-f9d9-5543-814a-5499cf7497bf/scratchpad/clip/test/Ep 07 Heroes - Clip - Tax bracket 1080x1920",
+ "head": [
+  "Who's dropping",
+  "$300 on Broadway?"
+ ],
+ "cuts": [
+  [
+   710.48,
+   715.72
+  ],
+  [
+   718.5,
+   733.26
+  ],
+  [
+   740.24,
+   747.0
+  ],
+  [
+   750.45,
+   754.85
+  ],
+  [
+   764.28,
+   769.6
+  ],
+  [
+   797.16,
+   810.68
+  ]
+ ],
+ "who": [
+  [
+   700,
+   716.5,
+   "John"
+  ],
+  [
+   716.5,
+   728.68,
+   "Stafford"
+  ],
+  [
+   728.68,
+   733.0,
+   "John"
+  ],
+  [
+   733.0,
+   734.4,
+   "Stafford"
+  ],
+  [
+   740.0,
+   741.5,
+   "Stafford"
+  ],
+  [
+   741.5,
+   747.0,
+   "John"
+  ],
+  [
+   747.0,
+   797.0,
+   "Stafford"
+  ],
+  [
+   797.0,
+   805.9,
+   "John"
+  ],
+  [
+   805.9,
+   810.7,
+   "Stafford"
+  ],
+  [
+   810.7,
+   820,
+   "John"
+  ]
+ ],
+ "fix": {
+  "Scropinum.": null
+ },
+ "fadeout": 0.5,
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 2160x3840.mp4",
+ "audio": "/mnt/user-data/uploads/riverside_ep07__heroes_-_srj_edit_american_delegation.wav",
+ "art": "/home/claude/website/site/img/heroes.jpg",
+ "kicker": "EPISODE 07  ·  HEROES",
+ "words": [
+  "ep07/words-words.json",
+  "ep07/words-broadway.json",
+  "ep07/words-hot.json",
+  "ep07/words-stick.json"
+ ]
+}
