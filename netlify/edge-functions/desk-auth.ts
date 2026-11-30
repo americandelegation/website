@@ -38,12 +38,14 @@ input{width:100%;font:inherit;padding:14px 16px;border-radius:12px;border:1px so
 input:focus{outline:2px solid #C69731;outline-offset:2px}
 button{font:inherit;font-weight:700;padding:14px;border:0;border-radius:12px;background:#F5313C;color:#FFFFFF}
 .note{color:#C69731;min-height:1.2em}
+.hint{font-size:13px;margin-top:-6px}
 </style></head><body>
 <form method="post" action="/desk/login">
 <div class="flag"><i style="background:#F5313C"></i><i style="background:#F8F4E8"></i><i style="background:#0397F8"></i></div>
 <h1>Delegation Desk</h1>
 <p>Credentials, please.</p>
 <input type="password" name="password" autocomplete="current-password" placeholder="Password" required autofocus>
+<p class="hint">Hint: permanent</p>
 <button type="submit">Enter</button>
 <p class="note">${note}</p>
 </form></body></html>`;
