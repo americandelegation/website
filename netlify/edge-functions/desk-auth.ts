@@ -36,8 +36,8 @@ h1{font-size:26px;margin:6px 0 0;letter-spacing:.01em}
 p{margin:0;color:#C9CEF2;font-size:14px}
 input{width:100%;font:inherit;padding:14px 16px;border-radius:12px;border:1px solid #C9CEF2;background:#0E1450;color:#F8F4E8}
 input:focus{outline:2px solid #C69731;outline-offset:2px}
-button{font:inherit;font-weight:600;padding:14px;border:0;border-radius:12px;background:#C69731;color:#0E1450}
-.note{color:#F5313C;min-height:1.2em}
+button{font:inherit;font-weight:700;padding:14px;border:0;border-radius:12px;background:#F5313C;color:#FFFFFF}
+.note{color:#C69731;min-height:1.2em}
 </style></head><body>
 <form method="post" action="/desk/login">
 <div class="flag"><i style="background:#F5313C"></i><i style="background:#F8F4E8"></i><i style="background:#0397F8"></i></div>
