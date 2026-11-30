@@ -102,6 +102,9 @@ body::before{background:#192376}
 .how{display:grid;gap:10px;margin:32px 0 0}.how>summary{padding:8px 0}
 .how div{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}.how b{display:block}.how span{color:var(--muted);font-size:13.5px}
 .bar button{min-height:36px}
+.body{grid-template-columns:minmax(0,1fr)}.body>*{min-width:0}.cv{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.cvi{flex:0 0 128px;display:grid;gap:6px;scroll-snap-align:start}.cvi img{width:128px;aspect-ratio:9/16;border-radius:8px;display:block;border:1px solid var(--rule)}
+.cvi span{font:600 12.5px var(--body);color:var(--muted)}.cvi button{min-height:40px;border-radius:10px;font:700 13px var(--body)}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 <div class="wrap">
@@ -173,6 +176,9 @@ function drawNext(){const box=document.getElementById("next");box.textContent=""
   let pick=-1;D.forEach((r,i)=>{if(pick<0&&!done[i]&&mins(r.d+" "+r.t)>=soon)pick=i});
   if(pick<0)return;const r=D[pick];const hd=document.createElement("div");hd.className="nexthd";
   hd.innerHTML=`<b>Up next${r.d===today()?"":" · "+fmt(r.d)}</b><span data-k="${r.d} ${r.t}">${until(r.d+" "+r.t)}</span>`;box.appendChild(hd);box.appendChild(post(r,pick,true))}
+// Reel covers: seven styles rendered for each clip by tools/covers (pick one in Instagram's "Edit cover").
+const COVER_STYLES=[["quote","Quote"],["host","Host"],["points","Douze points"],["word","Big word"],["board","Departures"],["time","Timestamp"],["wave","Waveform"]];
+const COVER_CLIPS=new Set(["ep07-stick-figure","ep07-tax-bracket","ep07-hes-so-hot","ep07-ban-the-floor"]);
 let filter="all";
 function render(){
   const list=document.getElementById("list");list.textContent="";const t=today();const days={};
@@ -195,13 +201,18 @@ function post(r,i,big){
    <div class="t">${r.t}${r.et?`<small>${r.et} ET</small>`:""}</div>
    <div class="what"><div class="row"><span class="chip ${r.k}">${r.k}</span><span class="title">${esc(r.title)}</span>${r.todo?'<span class="todo">To make</span>':""}</div>
    <div class="meta"><span class="${r.how==="live"?"live":""}">${r.how==="live"?"Post from your phone":"Schedule in Instagram"}</span></div>
-   ${has?`<details class="open"${big?" open":""}><summary>${r.k==="Story"?"Art and sticker":(r.v[0]&&r.v[0].vid?"Clip and caption":"Art, caption and alt text")}</summary><div class="body"></div></details>`:""}</div></div>`;
+   ${has?`<details class="open"><summary>${r.k==="Story"?"Art and sticker":(r.v[0]&&r.v[0].vid?"Clip and caption":"Art, caption and alt text")}</summary><div class="body"></div></details>`:""}</div></div>`;
   el.querySelector("input").addEventListener("change",e=>{if(e.target.checked)done[i]=1;else delete done[i];save();render()});
   if(has){el.appendChild(el.querySelector("details"));const body=el.querySelector(".body");let vi=0;
     const draw=()=>{const v=r.v[vi];body.textContent="";
       if(r.v.length>1){const lab=document.createElement("label");lab.className="sticker";lab.innerHTML=`Version <select id="s${i}">${r.v.map((x,j)=>`<option value="${j}" ${j===vi?"selected":""}>${esc(x.label)}</option>`).join("")}</select>`;lab.querySelector("select").addEventListener("change",e=>{vi=+e.target.value;draw()});body.appendChild(lab)}
       if(v&&v.vid){const th=document.createElement("div");th.className="thumbs";const d=document.createElement("div");d.className="thumb vid";
         d.innerHTML=`<video src="${v.vid}" poster="${v.vid.replace(/\.mp4$/,".jpg")}" controls playsinline preload="none"></video><div class="acts"><button type="button">Save video</button></div>`;{const sb=d.querySelector("button");watch(sb,v.vid,r.file||"clip.mp4");sb.addEventListener("click",()=>saveFile(v.vid,r.file||"clip.mp4"))}th.appendChild(d);body.appendChild(th)}
+      const ck=v&&v.vid?v.vid.replace(/^clips\//,"").replace(/\.mp4$/,""):"";
+      if(COVER_CLIPS.has(ck)){const b=document.createElement("div");b.className="block covers";b.innerHTML=`<h3><span>Cover · pick one</span></h3><div class="cv"></div>`;const box=b.querySelector(".cv");
+        COVER_STYLES.forEach(([k,lab])=>{const src=`covers/${ck}-${k}.jpg`,nm=`${(r.file||ck).replace(/\.mp4$/,"")} - Cover - ${lab}.jpg`;const d=document.createElement("div");d.className="cvi";
+          d.innerHTML=`<img src="covers/${ck}-${k}.thumb.jpg" alt="${lab} cover" loading="lazy"><span>${lab}</span><button type="button">Save</button>`;
+          const bt=d.querySelector("button");watch(bt,src,nm);bt.addEventListener("click",()=>saveFile(src,nm));box.appendChild(d)});body.appendChild(b)}
       if(v&&v.img.length){const th=document.createElement("div");th.className="thumbs imgs";
         v.img.forEach((k,j)=>{const src=`img/${k}.jpg`;const d=document.createElement("div");d.className="thumb";
           d.innerHTML=`<img src="${src}" alt="${esc((v.alt[j]||r.title))}" loading="lazy"><div class="acts"><button type="button">Copy image</button><button type="button">Save</button></div>`;

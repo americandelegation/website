@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Reel covers, 1080x1920. Everything that matters sits inside the 3:4 grid crop (y 240-1680). */
+@font-face{font-family:T;src:url(assets/epilogue-var.woff2);font-weight:100 900}
+@font-face{font-family:S;src:url(assets/public-sans-var.woff2);font-weight:100 900}
+:root{--navy:#192376;--deep:#10174F;--night:#0A0F36;--red:#F5313C;--blue:#0397F8;--gold:#C69731;--goldb:#E2B44E;--cream:#F8F4E8;--sec:#BFC4EC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:S}
+.c{position:absolute;inset:0;overflow:hidden}
+h1,.h{font:800 92px/1.02 T;letter-spacing:-.02em}
+.lab{font:550 28px/1 S;letter-spacing:.16em;text-transform:uppercase}
+.wm{position:absolute;width:300px}
+.mark{position:absolute;display:flex;gap:4px;height:10px}.mark i{height:10px}.mark i:nth-child(1){width:48px;background:var(--red)}.mark i:nth-child(2){width:40px}.mark i:nth-child(3){width:32px;background:var(--blue)}
+.mark.dk i:nth-child(2){background:var(--cream)}.mark.lt i:nth-child(2){background:var(--gold)}
+</style></head><body><div class="c" id="c"></div>
+<script>
+const P=new URLSearchParams(location.search),style=P.get("style");const D=window.DATA;const C=D.clip;
+const $=document.getElementById("c");const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const who={stafford:"Stafford Jones",john:"John D Carrion"}[C.who];
+const glow={stafford:"#0397F8",john:"#C69731"}[C.who];
+const mmss=t=>{t=Math.floor(t);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+const S={
+// 1. Quote on red
+quote(){$.style.background="var(--red)";$.innerHTML=`
+ <div style="position:absolute;left:90px;right:90px;top:300px;height:1060px;display:flex;flex-direction:column;justify-content:center">
+  <div style="font:800 300px/.7 T;color:var(--night);height:170px">“</div>
+  <div class="h fit" data-max="820" style="color:#fff;font-size:124px">${esc(C.quote)}</div></div>
+ <div class="lab" style="position:absolute;left:90px;top:1420px;color:var(--night)">${who}</div>
+ <div style="position:absolute;left:90px;top:1466px;font:450 30px S;color:#fff">${D.episode} · “${esc(D.song)}”</div>
+ <img class="wm" src="assets/wordmark-white.png" style="right:90px;top:1420px;width:260px">`},
+// 2. Host cutout on navy with the glow and cream ring
+host(){$.style.background="var(--navy)";$.innerHTML=`
+ <img class="wm" src="assets/wordmark-on-dark.png" style="left:90px;top:300px;width:250px">
+ <div class="h fit" data-max="420" style="position:absolute;left:90px;right:90px;top:430px;color:#fff;font-size:92px">“${esc(C.quote)}”</div>
+ <div style="position:absolute;left:50%;top:1030px;width:820px;height:820px;margin-left:-410px;border-radius:50%;background:radial-gradient(circle,${glow} 0%,${glow}99 35%,transparent 68%)"></div>
+ <div style="position:absolute;left:50%;top:1110px;width:640px;height:640px;margin-left:-320px;border-radius:50%;border:10px solid var(--cream)"></div>
+ <img src="assets/${C.who}-cutout.png" style="position:absolute;left:50%;top:980px;width:700px;margin-left:-350px;-webkit-mask-image:linear-gradient(#000 78%,transparent 96%)">
+ <div class="lab" style="position:absolute;left:0;right:0;top:1640px;text-align:center;color:var(--goldb)">${who}</div>`},
+// 3. Douze points scoreboard on navy
+points(){$.style.background="var(--navy)";const rows=C.points.map(([t,n],i)=>`
+  <div style="display:grid;grid-template-columns:1fr 150px;align-items:center;height:${i?120:160}px;border-radius:14px;overflow:hidden;background:${i?"var(--deep)":"var(--cream)"};color:${i?"#fff":"var(--navy)"}">
+   <span style="padding-left:40px;font:${i?"700 46px":"800 60px"} ${i?"S":"T"}">${esc(t)}</span>
+   <b style="height:100%;display:grid;place-items:center;font:800 ${i?60:80}px T;background:${i?(n===0?"var(--red)":"var(--navy)"):"var(--red)"};color:#fff">${n}</b></div>`).join("");
+ $.innerHTML=`<div class="mark dk" style="right:90px;top:330px"><i></i><i></i><i></i></div>
+ <div class="lab" style="position:absolute;left:90px;top:320px;color:var(--goldb)">${D.episode} · Our jury</div>
+ <div class="h" style="position:absolute;left:90px;right:90px;top:390px;color:#fff">And the douze points go to…</div>
+ <div style="position:absolute;left:90px;right:90px;top:690px;display:grid;gap:18px">${rows}</div>
+ <img class="wm" src="assets/wordmark-on-dark.png" style="left:90px;top:1450px;width:260px">`},
+// 4. One giant word on cream
+word(){$.style.background="var(--cream)";$.innerHTML=`
+ <img class="wm" src="assets/wordmark-on-light.png" style="left:90px;top:300px;width:250px">
+ <div class="wfit" style="position:absolute;left:76px;top:470px;font:800 460px/0.86 T;letter-spacing:-.05em;color:var(--navy);white-space:nowrap">${esc(C.word)}</div>
+ <div style="position:absolute;left:90px;right:90px;top:1000px;height:14px;background:var(--red)"></div>
+ <div class="h" style="position:absolute;left:90px;right:120px;top:1080px;color:var(--red);font-size:84px">${esc(C.head)}</div>
+ <div class="lab" style="position:absolute;left:90px;top:1560px;color:#4A5088">${D.episode} · ${esc(D.song)}</div>
+ <div class="mark lt" style="right:90px;top:1569px"><i></i><i></i><i></i></div>`},
+// 5. Departures board on navy night
+board(){$.style.background="var(--night)";const rows=C.board.map(w=>{const t=w.padEnd(8," ").slice(0,8);return `<div style="display:flex;gap:10px">${[...t].map(ch=>`
+  <div style="width:102px;height:148px;border-radius:10px;background:${ch===" "?"#0d1340":"var(--deep)"};position:relative;display:grid;place-items:center;font:800 92px T;color:var(--cream)">${ch===" "?"":esc(ch)}<i style="position:absolute;left:0;right:0;top:73px;height:3px;background:var(--night)"></i></div>`).join("")}</div>`}).join("");
+ const top=C.board.length>2?420:470;
+ $.innerHTML=`<div class="lab" style="position:absolute;left:90px;top:330px;color:var(--goldb)">Departures</div>
+ <div class="mark dk" style="right:90px;top:339px"><i></i><i></i><i></i></div>
+ <div style="position:absolute;left:90px;top:${top}px;display:grid;gap:14px">${rows}</div>
+ <div style="position:absolute;left:90px;right:90px;top:${top+C.board.length*162+60}px;display:grid;grid-template-columns:1fr 1fr;gap:34px 20px">
+  ${[["From",D.from],["Flight",D.song],["Gate",D.episode],["Status","Boarding"]].map(([k,v],i)=>`<div><div class="lab" style="color:var(--sec);font-size:24px">${k}</div><div style="font:800 46px T;color:${i==3?"#FF5A63":"#fff"};margin-top:8px">${esc(v)}</div></div>`).join("")}</div>
+ <img class="wm" src="assets/wordmark-on-dark.png" style="left:90px;top:1500px;width:260px">`},
+// 6. Timestamp on gold
+time(){$.style.background="var(--gold)";$.innerHTML=`
+ <img class="wm" src="assets/wordmark-navy.png" style="left:90px;top:300px;width:250px">
+ <div class="lab" style="position:absolute;left:90px;top:560px;color:var(--night)">Skip to</div>
+ <div style="position:absolute;left:70px;top:600px;font:800 360px/1 T;letter-spacing:-.04em;color:var(--navy)">${mmss(C.at)}</div>
+ <div class="h" style="position:absolute;left:90px;right:90px;top:1010px;color:var(--navy);font-size:84px">${esc(C.head)}</div>
+ <div class="lab" style="position:absolute;left:90px;top:1560px;color:var(--night)">${D.episode} · ${esc(D.song)}</div>`},
+// 7. Giant waveform on navy
+wave(){$.style.background="var(--navy)";const w=D.wave,n=w.length,bw=14,gap=(900-n*bw)/(n-1);
+ const hot=w.indexOf(Math.max(...w));
+ const bars=w.map((v,i)=>{const h=Math.round(40+v*520);const col=Math.abs(i-hot)<=2?"var(--red)":(i%7==3?"var(--blue)":"var(--cream)");return `<i style="position:absolute;left:${Math.round(i*(bw+gap))}px;top:${300-h/2}px;width:${bw}px;height:${h}px;border-radius:7px;background:${col}"></i>`}).join("");
+ $.innerHTML=`<div class="lab" style="position:absolute;left:90px;top:330px;color:var(--goldb)">${D.episode} · ${esc(D.song)}</div>
+ <div class="mark dk" style="right:90px;top:339px"><i></i><i></i><i></i></div>
+ <div class="h fit" data-max="330" style="position:absolute;left:90px;right:90px;top:400px;color:#fff">${esc(C.head)}</div>
+ <div style="position:absolute;left:90px;top:860px;width:900px;height:600px">${bars}</div>
+ <img class="wm" src="assets/wordmark-on-dark.png" style="left:90px;top:1500px;width:260px">`}
+};
+S[style]();
+document.fonts.ready.then(()=>{
+ document.querySelectorAll(".fit").forEach(el=>{let f=parseFloat(getComputedStyle(el).fontSize);while(el.offsetHeight>+el.dataset.max&&f>40){f-=2;el.style.fontSize=f+"px"}});
+ document.querySelectorAll(".wfit").forEach(el=>{let f=460;while(el.offsetWidth>930&&f>120){f-=6;el.style.fontSize=f+"px"}});
+ document.body.dataset.ready=1});
+</script></body></html>

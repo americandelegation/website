@@ -1,0 +1,19 @@
+{
+ "episode": "Episode 07",
+ "song": "Heroes",
+ "from": "Vienna 2015",
+ "clips": {
+  "stick-figure": {"head": "Let's talk about the stick figure.", "quote": "The stick figure was just super cute.", "who": "stafford",
+    "word": "Cute.", "board": ["STICK", "FIGURE"], "at": 1832.56,
+    "points": [["The stick figure", 12], ["Måns", 10], ["The light show", 8], ["The key change", 7]]},
+  "tax-bracket": {"head": "Who's dropping $300 on Broadway?", "quote": "I would never spend $300 on a show. Never.", "who": "john",
+    "word": "$300", "board": ["BROADWAY", "BACK ROW"], "at": 710.48,
+    "points": [["Josh Groban", 12], ["Hadestown", 10], ["Sweeney Todd", 8], ["The cheap seats", 7]]},
+  "hes-so-hot": {"head": "Our official position on Måns.", "quote": "The first thing I wrote was, he's so hot.", "who": "stafford",
+    "word": "Hot.", "board": ["MÅNS", "SO HOT"], "at": 1741.42,
+    "points": [["Måns", 12], ["That smile", 10], ["The gym", 8], ["The song", 7]]},
+  "ban-the-floor": {"head": "The staging trick we'd ban forever.", "quote": "If Beyoncé can't do it at the Super Bowl, then no one can.", "who": "stafford",
+    "word": "Floor.", "board": ["GET UP", "OFF THE", "FLOOR"], "at": 50.46,
+    "points": [["Getting up", 12], ["Beyoncé", 10], ["Good timing", 8], ["The floor", 0]]}
+ }
+}
