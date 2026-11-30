@@ -119,9 +119,10 @@ def render(cfg_path):
     # Brand tokens from site.css: navy #192376, deep #0E1450, red #F5313C, blue #0397F8, gold #C69731, soft #C9CEF2
     NAVY=(25,35,118); DEEP=(14,20,80); RED=(245,49,60); BLUE=(3,151,248); GOLD=(198,151,49); WHITE=(255,255,255); SOFT=(201,206,242); MUTED=SOFT
     UPCOMING=tuple(int(SOFT[i]*0.55+NAVY[i]*0.45) for i in range(3))
-    # Layout fits both Reels and TikTok: everything sits in a shared safe area clear of the apps' buttons
-    # (about 60 px from the left, 140 from the right, 200 from the top and 440 from the bottom), centered on CX.
-    CX=500; AS=500; AX=(CX-AS//2,470,CX+AS//2,470+AS)
+    # Layout fits both Reels and TikTok. Measured on an iPhone TikTok screenshot: tall phones crop ~60 px off each
+    # side, the top tabs reach y~215, the button column starts at y~1070 from x~900, and the caption starts at y~1620.
+    # So everything sits between x 75 and 880, centered on CX, with nothing below y 1480.
+    CX=477; AS=480; AX=(CX-AS//2,500,CX+AS//2,500+AS)
     art=Image.open(C['art']).convert('RGB').resize((AS,AS),Image.LANCZOS)
     m=Image.new('L',(AS,AS),0); ImageDraw.Draw(m).rounded_rectangle((0,0,AS-1,AS-1),24,fill=255)
     wm=Image.open(os.path.join(HERE,'wordmark.png')).convert('RGBA'); wm=wm.resize((230,int(230*wm.height/wm.width)),Image.LANCZOS)
@@ -133,9 +134,9 @@ def render(cfg_path):
     base=Image.alpha_composite(base.convert('RGBA'),wav.resize((W,H),Image.LANCZOS)).convert('RGB'); d=ImageDraw.Draw(base)
     d.rectangle((0,0,W//3,12),fill=RED); d.rectangle((W//3,0,2*W//3,12),fill=DEEP); d.rectangle((2*W//3,0,W,12),fill=BLUE)
     hs=92
-    while hs>60 and max(F(EP,hs,800).getlength(l) for l in C['head'])>860: hs-=4
+    while hs>60 and max(F(EP,hs,800).getlength(l) for l in C['head'])>790: hs-=4
     fHH=F(EP,hs,800)
-    for i,l in enumerate(C['head']): d.text((CX,270+i*int(hs*1.05)),l,font=fHH,fill=WHITE,anchor='mm')
+    for i,l in enumerate(C['head']): d.text((CX,305+i*int(hs*1.05)),l,font=fHH,fill=WHITE,anchor='mm')
     sh=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle((AX[0],AX[1]+16,AX[2],AX[3]+16),24,fill=(0,0,0,150)); sh=sh.filter(ImageFilter.GaussianBlur(22))
     base=Image.alpha_composite(base.convert('RGBA'),sh).convert('RGB'); base.paste(art,AX[:2],m); d=ImageDraw.Draw(base)
     N=int(dur*FPS)+1; hop=sr//FPS; NV=N-(int(0.4*FPS) if C.get('bumper') else 0)   # video frames before the morph
@@ -166,19 +167,19 @@ def render(cfg_path):
             prev=[ph for ph in phr if ph[-1]['e']<=t]; p=prev[-1] if prev and t-prev[-1][-1]['e']<0.8 else None
         if p:
             who=p[0]['who']; col=RED if who=='Stafford' else BLUE
-            tw=fP.getlength(who.upper()); d.rounded_rectangle((CX-tw/2-26,1040,CX+tw/2+26,1092),26,fill=col); d.text((CX,1067),who.upper(),font=fP,fill=WHITE,anchor='mm')
-            FC=fC; lines=wrap(p,fC,850)
-            if len(lines)>2: FC=fC2; lines=wrap(p,fC2,870)
-            LH=96 if FC is fC else 78; y0=1210-(len(lines)-1)*LH/2
+            tw=fP.getlength(who.upper()); d.rounded_rectangle((CX-tw/2-26,1050,CX+tw/2+26,1102),26,fill=col); d.text((CX,1077),who.upper(),font=fP,fill=WHITE,anchor='mm')
+            FC=fC; lines=wrap(p,fC,780)
+            if len(lines)>2: FC=fC2; lines=wrap(p,fC2,790)
+            LH=96 if FC is fC else 78; y0=1220-(len(lines)-1)*LH/2
             for li,ln in enumerate(lines):
                 x0=CX-FC.getlength(' '.join(x['w'] for x in ln))/2
                 for x in ln:
                     on=x['s']-0.05<=t
                     d.text((x0,y0+li*LH),x['w'],font=FC,fill=GOLD if (on and t<=x['e']+0.1) else (WHITE if on else UPCOMING),anchor='lm')
                     x0+=FC.getlength(x['w']+' ')
-        nb=40; bw=12; gap=(840-nb*bw)/(nb-1)
+        nb=36; bw=12; gap=(740-nb*bw)/(nb-1)
         for b in range(nb):
-            k=fi-(nb-1-b); v=rms[k] if 0<=k<N else 0; h=max(8,v*100); x=CX-420+b*(bw+gap)
+            k=fi-(nb-1-b); v=rms[k] if 0<=k<N else 0; h=max(8,v*100); x=CX-370+b*(bw+gap)
             d.rounded_rectangle((x,1400-h/2,x+bw,1400+h/2),6,fill=GOLD if b>=nb-4 else SOFT)
         ff.stdin.write(im.tobytes()); LAST=im
     if TAIL:
