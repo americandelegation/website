@@ -33,7 +33,7 @@ var P=new URLSearchParams(location.search);if(P.get('q'))q.value=P.get('q');sels
 function run(){var t=q.value.trim().toLowerCase(),n=0,act=!!t;var f={};sels.forEach(function(s){if(s.value){f[s.dataset.f]=s.value;act=true}});
 var list=cards.slice().sort(function(a,b){var A=a.dataset,B=b.dataset;switch(sort.value){case 'old':return A.n-B.n;case 'year':return (B.year||0)-(A.year||0)||B.n-A.n;case 'az':return A.title.localeCompare(B.title);default:return B.n-A.n}});
 list.forEach(function(c){var ok=true,d=c.dataset;for(var k in f){var v=f[k]==='__none'?'':f[k];if((d[k]||'')!==v)ok=false}if(ok&&t&&c.textContent.toLowerCase().indexOf(t)<0)ok=false;c.hidden=!ok;if(ok)n++;g.appendChild(c)});
-cnt.textContent=n===cards.length?'All '+n+' episodes':n+' of '+cards.length+' episodes';emp.hidden=n>0;clr.hidden=!act&&sort.value==='new';
+sels.concat([sort]).forEach(function(s){s.classList.toggle('on',!!s.value&&!(s===sort&&s.value==='new'))});cnt.textContent=n===cards.length?'All '+n+' episodes':n+' of '+cards.length+' episodes';emp.hidden=n>0;clr.hidden=!act&&sort.value==='new';
 var u=new URLSearchParams();if(t)u.set('q',q.value.trim());for(var k in f)u.set(k,f[k]);if(sort.value!=='new')u.set('sort',sort.value);history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''))}
 q.addEventListener('input',run);sels.concat([sort]).forEach(function(s){s.addEventListener('change',run)});clr.addEventListener('click',function(){q.value='';sels.forEach(function(s){s.value=''});sort.value='new';run()});run()})();
 </script>
