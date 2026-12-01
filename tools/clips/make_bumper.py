@@ -1,7 +1,7 @@
 """Build the safe-area outro bumper: the visa card from the original bumper, lengthened through its plain
 paper gaps, scaled to the Reels/TikTok safe area and placed on the clips' own wave background.
 python3 make_bumper.py <original bumper.mp4> <out.mp4>"""
-import sys,subprocess,numpy as np
+import sys,subprocess,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFilter
 SRC,OUT=sys.argv[1],sys.argv[2]
 W,H,FPS=1080,1920,24   # the original bumper is 24 fps
@@ -56,10 +56,42 @@ sh=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle((x0+6
 B=Image.alpha_composite(B.convert('RGBA'),sh).convert('RGB')
 rd=subprocess.Popen(['ffmpeg','-v','error','-i',SRC,'-vf',f'scale={W}:{H}:flags=lanczos','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
 ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',SRC,'-map','0:v','-map','1:a','-c:v','libx264','-crf','14','-preset','slow','-pix_fmt','yuv420p','-c:a','copy','-shortest',OUT],stdin=subprocess.PIPE)
+# The stamp comes down oversized and spans the whole card for a few frames, so moving the card's blocks would
+# slice it. From the last frame before it appears, the stamp is lifted off as its own ink layer (alpha from the
+# green channel against that frame) and laid back in one piece, moved down with the stamp group. The original
+# card also shakes for a few frames on impact: each frame's shake is measured, taken out while the stamp is
+# lifted, and put back on the rebuilt card.
+STAMP_AT=44; INK=np.array([243,60,68],np.float32); SR=(700,1075,340,990)   # rows/cols the landed stamp can reach
+def shake(f,ref):
+    best=(1e9,0,0)
+    for dy in range(-9,10):
+        for dx in range(-9,10):
+            y0,x0_=CARD[1]+60+dy,CARD[0]+20+dx
+            e=np.abs(f[y0:y0+190,x0_:x0_+960,1].astype(np.float32)-ref).mean()
+            if e<best[0]: best=(e,dx,dy)
+    return best[1],best[2]
+pre=None; prelong=None; ref=None; i=0
 while True:
     buf=rd.stdout.read(W*H*3)
     if len(buf)<W*H*3: break
-    f=np.frombuffer(buf,np.uint8).reshape(H,W,3)
-    card=Image.fromarray(longcard(f[CARD[1]:CARD[3],CARD[0]:CARD[2]])).resize((nw,nh),Image.LANCZOS)
-    fr=B.copy(); fr.paste(card,(x0,TOP),mask); ff.stdin.write(fr.tobytes())
+    f=np.frombuffer(buf,np.uint8).reshape(H,W,3); dx=dy=0
+    if i==STAMP_AT-1:
+        c=f[CARD[1]:CARD[3],CARD[0]:CARD[2]]; pre=c.astype(np.float32); prelong=longcard(c).astype(np.float32)
+        ref=f[CARD[1]+60:CARD[1]+250,CARD[0]+20:CARD[0]+980,1].astype(np.float32)
+    if i<STAMP_AT or pre is None: lc=longcard(f[CARD[1]:CARD[3],CARD[0]:CARD[2]])
+    else:
+        dx,dy=shake(f,ref); c=f[CARD[1]+dy:CARD[3]+dy,CARD[0]+dx:CARD[2]+dx].astype(np.float32)
+        diff=np.abs(c-pre).sum(2)
+        al=np.clip((pre[:,:,1]-c[:,:,1])/np.maximum(pre[:,:,1]-INK[1],40),0,1); al[diff<14]=0
+        # Over the original's text the ink can't be read cleanly, so those spots are inpainted from the ink around them.
+        bad=((pre[:,:,1]<=170)*255).astype(np.uint8); bad=cv2.dilate(bad,np.ones((5,5),np.uint8))
+        al=cv2.inpaint((al*255).astype(np.uint8),bad,5,cv2.INPAINT_TELEA).astype(np.float32)/255
+        if i>=STAMP_AT+5:    # once it has landed, nothing outside the stamp's own area is stamp
+            m=np.zeros_like(al); m[SR[0]:SR[1],SR[2]:SR[3]]=1; al*=m
+        A=np.zeros(prelong.shape[:2],np.float32); A[EXTRA:EXTRA+al.shape[0]]=al[:A.shape[0]-EXTRA]
+        A=A[:,:,None]; lc=(prelong*(1-A)+INK*A).clip(0,255).astype(np.uint8)
+    i+=1
+    card=Image.fromarray(lc).resize((nw,nh),Image.LANCZOS)
+    px,py=x0+round(dx*s),TOP+round(dy*s)
+    fr=B.copy(); fr.paste(card,(px,py),mask); ff.stdin.write(fr.tobytes())
 ff.stdin.close(); ff.wait(); print('wrote',OUT,'card',(x0,TOP,x0+nw,TOP+nh))
