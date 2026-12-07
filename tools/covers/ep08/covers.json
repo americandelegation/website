@@ -229,6 +229,40 @@
     ]
    ],
    "photoPos": "0% 30%"
+  },
+  "floor": {
+   "head": "Girl, get up.",
+   "quote": "Seconds in, she just lies on the ground.",
+   "who": "stafford",
+   "word": "Floor.",
+   "board": [
+    "GIRL",
+    "GET UP"
+   ],
+   "at": 1511.5,
+   "points": [
+    [
+     "Standing",
+     12
+    ],
+    [
+     "Flo Rida",
+     10
+    ],
+    [
+     "The crown",
+     8
+    ],
+    [
+     "The floor",
+     0
+    ]
+   ],
+   "photo": "ep08/photo-performance.jpg",
+   "photoH": 900,
+   "photoSize": "auto 140%",
+   "photoPos": "6% 30%",
+   "credit": "Photo: Dean Mouhtaropoulos / Getty Images"
   }
  },
  "photo": "ep08/photo.jpg",
