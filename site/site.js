@@ -149,3 +149,14 @@ document.querySelectorAll('.has-pop').forEach(li=>li.addEventListener('click',e=
 
 // a link like contact.html?topic=press#form opens the contact form with that topic picked
 (function(){const t=new URLSearchParams(location.search).get('topic'),s=document.getElementById('f-topic');if(t&&s&&[...s.options].some(o=>o.value===t))s.value=t})();
+
+// fit one-line text (stats board values, subtitles) to its box at every width
+(function(){
+  const sel='.board b,.subtitle';
+  function fit(){document.querySelectorAll(sel).forEach(el=>{el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize);
+    while(el.scrollWidth>el.clientWidth+1&&f>14){f-=1;el.style.fontSize=f+'px'}});
+    // every value on a board matches the smallest one, so the rows stay even
+    document.querySelectorAll('.board').forEach(bd=>{const bs=[...bd.querySelectorAll('b')];const m=Math.min(...bs.map(b=>parseFloat(getComputedStyle(b).fontSize)));bs.forEach(b=>b.style.fontSize=m+'px')})}
+  let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,80)});
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);fit();
+})();
