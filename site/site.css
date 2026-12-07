@@ -733,3 +733,5 @@ form.form.sent{background:none;box-shadow:none;padding:0;align-items:center}
 .fbar .btn{padding:8px 14px;font-size:14px}
 @media (max-width:620px){.filters{gap:8px}.filters .fl:last-child{margin-left:0}}
 .filters .q{flex:1 1 240px;max-width:340px;margin:0 10px 0 0}@media (max-width:620px){.filters .q{flex:1 1 100%;max-width:none;margin:0 0 4px}}
+
+.subtitle.long{font-size:min(24px,4.6cqi)}
