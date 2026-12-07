@@ -63,7 +63,10 @@
      0
     ]
    ],
-   "photoPos": "100% 30%"
+   "photoPos": "29% 20%",
+   "photo": "ep08/photo-performance.jpg",
+   "photoH": 860,
+   "credit": "Photo: Dean Mouhtaropoulos / Getty Images"
   },
   "temu": {
    "head": "Those LED headpieces.",
@@ -125,7 +128,11 @@
      0
     ]
    ],
-   "photoPos": "0% 30%"
+   "photoPos": "12% 12%",
+   "photo": "ep08/photo-performance.jpg",
+   "photoH": 880,
+   "credit": "Photo: Dean Mouhtaropoulos / Getty Images",
+   "photoSize": "auto 165%"
   }
  },
  "photo": "ep08/photo.jpg",
