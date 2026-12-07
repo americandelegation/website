@@ -1,0 +1,55 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_ep08__adrenalina_american_delegation.wav",
+ "art": "/home/claude/website/site/img/adrenalina.jpg",
+ "kicker": "EPISODE 08  ·  ADRENALINA",
+ "words": [
+  "ep08/words-911.json",
+  "ep08/words-grammys.json",
+  "ep08/words-temu.json",
+  "ep08/words-age.json",
+  "ep08/words-broadway.json",
+  "ep08/words-progressive.json",
+  "ep08/words-rap.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "out": "/home/claude/clips08/Ep 08 Adrenalina - Clip - The entire rap 1080x1920",
+ "head": [
+  "I will just do",
+  "the entire rap"
+ ],
+ "fadeout": 0.8,
+ "cuts": [
+  [
+   1322.8,
+   1361.9
+  ]
+ ],
+ "who": [
+  [
+   1320,
+   1340.3,
+   "Stafford"
+  ],
+  [
+   1340.3,
+   1346.0,
+   "John"
+  ],
+  [
+   1346.0,
+   1356.7,
+   "Stafford"
+  ],
+  [
+   1356.7,
+   1360.3,
+   "John"
+  ],
+  [
+   1360.3,
+   1366,
+   "Stafford"
+  ]
+ ],
+ "fix": {}
+}

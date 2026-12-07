@@ -1,0 +1,55 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_ep08__adrenalina_american_delegation.wav",
+ "art": "/home/claude/website/site/img/adrenalina.jpg",
+ "kicker": "EPISODE 08  ·  ADRENALINA",
+ "words": [
+  "ep08/words-911.json",
+  "ep08/words-grammys.json",
+  "ep08/words-temu.json",
+  "ep08/words-age.json",
+  "ep08/words-broadway.json",
+  "ep08/words-progressive.json",
+  "ep08/words-rap.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "out": "/home/claude/clips08/Ep 08 Adrenalina - Clip - Flo is it 1080x1920",
+ "head": [
+  "Thank you.",
+  "Flo, is it?"
+ ],
+ "fadeout": 0.8,
+ "cuts": [
+  [
+   1151.2,
+   1184.1
+  ]
+ ],
+ "who": [
+  [
+   1148,
+   1165.4,
+   "Stafford"
+  ],
+  [
+   1165.4,
+   1166.2,
+   "John"
+  ],
+  [
+   1166.2,
+   1173.4,
+   "Stafford"
+  ],
+  [
+   1173.4,
+   1181.5,
+   "John"
+  ],
+  [
+   1181.5,
+   1186,
+   "Stafford"
+  ]
+ ],
+ "fix": {}
+}

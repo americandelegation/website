@@ -133,6 +133,102 @@
    "photoH": 880,
    "credit": "Photo: Dean Mouhtaropoulos / Getty Images",
    "photoSize": "auto 165%"
+  },
+  "rap": {
+   "head": "I will just do the entire rap.",
+   "quote": "I actually do have to stop because I will just do the entire rap.",
+   "who": "stafford",
+   "word": "Rap.",
+   "board": [
+    "THE",
+    "ENTIRE",
+    "RAP"
+   ],
+   "at": 1322.5,
+   "points": [
+    [
+     "Flo Rida",
+     12
+    ],
+    [
+     "Stafford's rap",
+     10
+    ],
+    [
+     "The lyric sheet",
+     8
+    ],
+    [
+     "Self-control",
+     0
+    ]
+   ],
+   "photo": "ep08/photo-performance.jpg",
+   "photoH": 880,
+   "photoSize": "auto 165%",
+   "photoPos": "92% 8%",
+   "credit": "Photo: Dean Mouhtaropoulos / Getty Images"
+  },
+  "progressive": {
+   "head": "Thank you. Flo, is it?",
+   "quote": "Oh, that sounds great. Thank you. Flo, is it?",
+   "who": "john",
+   "word": "Flo?",
+   "board": [
+    "FLO",
+    "IS",
+    "IT"
+   ],
+   "at": 1151.3,
+   "points": [
+    [
+     "Flo Rida",
+     12
+    ],
+    [
+     "Senhit",
+     10
+    ],
+    [
+     "Progressive",
+     8
+    ],
+    [
+     "Rehearsal time",
+     0
+    ]
+   ],
+   "photoPos": "100% 30%"
+  },
+  "broadway": {
+   "head": "I'm talking to a Broadway gay.",
+   "quote": "Eurovision voters celebrate Eurovision royalty more than celebrity.",
+   "who": "stafford",
+   "word": "Who, me?",
+   "board": [
+    "BROADWAY",
+    "GAY"
+   ],
+   "at": 887.4,
+   "points": [
+    [
+     "Annaleigh Ashford",
+     12
+    ],
+    [
+     "Josh Groban",
+     10
+    ],
+    [
+     "Loreen",
+     8
+    ],
+    [
+     "Sweeney Todd",
+     7
+    ]
+   ],
+   "photoPos": "0% 30%"
   }
  },
  "photo": "ep08/photo.jpg",
