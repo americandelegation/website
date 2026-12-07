@@ -1,0 +1,55 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_ep08__adrenalina_american_delegation.wav",
+ "art": "/home/claude/website/site/img/adrenalina.jpg",
+ "kicker": "EPISODE 08  ·  ADRENALINA",
+ "words": [
+  "ep08/words-911.json",
+  "ep08/words-grammys.json",
+  "ep08/words-temu.json",
+  "ep08/words-age.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "out": "/home/claude/clips08/Ep 08 Adrenalina - Clip - Temu 1080x1920",
+ "head": [
+  "Those LED",
+  "headpieces"
+ ],
+ "fadeout": 0.8,
+ "cuts": [
+  [
+   1685.38,
+   1713.8
+  ]
+ ],
+ "who": [
+  [
+   1680,
+   1694.8,
+   "John"
+  ],
+  [
+   1694.8,
+   1697.4,
+   "Stafford"
+  ],
+  [
+   1697.4,
+   1702.95,
+   "John"
+  ],
+  [
+   1702.95,
+   1709.3,
+   "Stafford"
+  ],
+  [
+   1709.3,
+   1720,
+   "John"
+  ]
+ ],
+ "fix": {
+  "oompa": "Oompa",
+  "-loompas": "Loompas"
+ }
+}

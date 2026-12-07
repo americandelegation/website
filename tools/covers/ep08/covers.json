@@ -1,0 +1,19 @@
+{
+ "episode": "Episode 08",
+ "song": "Adrenalina",
+ "from": "Rotterdam 2021",
+ "clips": {
+  "nine-one-one": {"head": "Sir, this is in Europe.", "quote": "Sir, this is in Europe. 911 does not exist.", "who": "john",
+    "word": "911", "board": ["SIR", "THIS IS", "EUROPE"], "at": 1100.4,
+    "points": [["Flo Rida", 12], ["The rap", 10], ["Kerosene", 8], ["Dialing 112", 0]]},
+  "grammys": {"head": "This is now the Grammys.", "quote": "Can you imagine if we invited Cynthia Erivo, Ariana Grande and Dua Lipa?", "who": "stafford",
+    "word": "Grammys.", "board": ["NOW", "THE", "GRAMMYS"], "at": 192.2,
+    "points": [["Dua Lipa", 12], ["Ariana Grande", 10], ["Cynthia Erivo", 8], ["Our sleep", 0]]},
+  "temu": {"head": "Those LED headpieces.", "quote": "They got it from Temu.", "who": "stafford",
+    "word": "Temu.", "board": ["LED", "HEAD", "PIECES"], "at": 1685.2,
+    "points": [["The headpieces", 12], ["The gymnastics", 10], ["The pyro", 8], ["The crown", 7]]},
+  "thirty-two": {"head": "We're not talking about me here.", "quote": "I want to make it clear, I am 32.", "who": "stafford",
+    "word": "32.", "board": ["NOT", "ABOUT", "ME"], "at": 1822.7,
+    "points": [["Being 32", 12], ["Senhit", 10], ["Fact-checking", 8], ["John's math", 0]]}
+ }
+}

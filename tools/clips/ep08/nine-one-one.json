@@ -1,0 +1,61 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_ep08__adrenalina_american_delegation.wav",
+ "art": "/home/claude/website/site/img/adrenalina.jpg",
+ "kicker": "EPISODE 08  ·  ADRENALINA",
+ "words": [
+  "ep08/words-911.json",
+  "ep08/words-grammys.json",
+  "ep08/words-temu.json",
+  "ep08/words-age.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "out": "/home/claude/clips08/Ep 08 Adrenalina - Clip - 911 1080x1920",
+ "head": [
+  "Sir, this is",
+  "in Europe"
+ ],
+ "fadeout": 0.8,
+ "cuts": [
+  [
+   1100.5,
+   1148.6
+  ]
+ ],
+ "who": [
+  [
+   1090,
+   1113.6,
+   "Stafford"
+  ],
+  [
+   1113.6,
+   1139.1,
+   "John"
+  ],
+  [
+   1139.1,
+   1139.7,
+   "Stafford"
+  ],
+  [
+   1139.7,
+   1143.6,
+   "John"
+  ],
+  [
+   1143.6,
+   1147.7,
+   "Stafford"
+  ],
+  [
+   1147.7,
+   1152,
+   "John"
+  ]
+ ],
+ "fix": {
+  "flow.": "Flo Rida.",
+  "Florida": "Flo Rida",
+  "positive.": "positive"
+ }
+}
