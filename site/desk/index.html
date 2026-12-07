@@ -210,7 +210,7 @@ function post(r,i,big){
         d.innerHTML=`<video src="${v.vid}" poster="${v.vid.replace(/\.mp4$/,".jpg")}" controls playsinline preload="none"></video><div class="acts"><button type="button">Save video</button></div>`;{const sb=d.querySelector("button");watch(sb,v.vid,r.file||"clip.mp4");sb.addEventListener("click",()=>saveFile(v.vid,r.file||"clip.mp4"))}th.appendChild(d);body.appendChild(th)}
       const ck=v&&v.vid?v.vid.replace(/^clips\//,"").replace(/\.mp4$/,""):"";
       if(COVER_CLIPS.has(ck)){const b=document.createElement("div");b.className="block covers";b.innerHTML=`<h3><span>Cover · pick one</span></h3><div class="cv"></div>`;const box=b.querySelector(".cv");
-        COVER_STYLES.forEach(([k,lab])=>{const src=`covers/${ck}-${k}.jpg`,nm=`${(r.file||ck).replace(/\.mp4$/,"")} - Cover - ${lab}.jpg`;const d=document.createElement("div");d.className="cvi";
+        COVER_STYLES.map(x=>x[0]==="time"&&!ck.startsWith("ep07")?["photo","Photo"]:x).forEach(([k,lab])=>{const src=`covers/${ck}-${k}.jpg`,nm=`${(r.file||ck).replace(/\.mp4$/,"")} - Cover - ${lab}.jpg`;const d=document.createElement("div");d.className="cvi";
           d.innerHTML=`<img src="covers/${ck}-${k}.thumb.jpg" alt="${lab} cover" loading="lazy"><span>${lab}</span><button type="button">Save</button>`;
           const bt=d.querySelector("button");watch(bt,src,nm);bt.addEventListener("click",()=>saveFile(src,nm));box.appendChild(d)});body.appendChild(b)}
       if(v&&v.img.length){const th=document.createElement("div");th.className="thumbs imgs";
