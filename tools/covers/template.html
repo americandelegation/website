@@ -72,10 +72,10 @@ time(){$.style.background="var(--gold)";$.innerHTML=`
  <div class="lab" style="position:absolute;left:90px;top:1560px;color:var(--night)">${D.episode} · ${esc(D.song)}</div>`},
 // 8. Photo on navy night (replaces the timestamp from Ep 08)
 photo(){$.style.background="var(--night)";$.innerHTML=`
- <div style="position:absolute;left:0;right:0;top:0;height:${D.photoH||860}px;background:url(${D.photo}) ${D.photoPos||'50% 20%'}/cover no-repeat"></div>
+ <div style="position:absolute;left:0;right:0;top:0;height:${D.photoH||860}px;background:url(${D.photo}) ${C.photoPos||D.photoPos||'50% 20%'}/cover no-repeat"></div>
  <div style="position:absolute;left:0;right:0;top:0;height:${D.photoH||860}px;background:linear-gradient(180deg,rgba(10,15,54,.5) 0%,rgba(10,15,54,0) 20%,rgba(10,15,54,0) 66%,#0A0F36 100%)"></div>
  <div class="mark dk" style="right:90px;top:1429px"><i></i><i></i><i></i></div>
- <div class="h fit" data-max="380" style="position:absolute;left:90px;right:90px;top:930px;color:#fff;font-size:112px">${esc(C.head)}</div>
+ <div class="h fit" data-max="380" style="position:absolute;left:90px;right:90px;top:${(D.photoH||860)+70}px;color:#fff;font-size:112px">${esc(C.head)}</div>
  <div class="lab" style="position:absolute;left:90px;top:1420px;color:var(--goldb)">${D.episode} · ${esc(D.song)}</div>
  <img class="wm" src="assets/wordmark-on-dark.png" style="left:90px;top:1500px;width:260px">
  <div style="position:absolute;right:90px;top:1540px;font:450 20px S;color:rgba(191,196,236,.75)">${esc(D.credit||"")}</div>`},

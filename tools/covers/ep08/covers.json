@@ -31,7 +31,8 @@
      "Dialing 112",
      0
     ]
-   ]
+   ],
+   "photoPos": "100% 30%"
   },
   "grammys": {
    "head": "This is now the Grammys.",
@@ -61,7 +62,8 @@
      "Our sleep",
      0
     ]
-   ]
+   ],
+   "photoPos": "100% 30%"
   },
   "temu": {
    "head": "Those LED headpieces.",
@@ -91,7 +93,8 @@
      "The crown",
      7
     ]
-   ]
+   ],
+   "photoPos": "0% 30%"
   },
   "thirty-two": {
    "head": "We're not talking about me here.",
@@ -121,10 +124,12 @@
      "John's math",
      0
     ]
-   ]
+   ],
+   "photoPos": "0% 30%"
   }
  },
  "photo": "ep08/photo.jpg",
- "photoPos": "29% 20%",
- "credit": "Photo: Dean Mouhtaropoulos / Getty Images"
+ "photoPos": "50% 30%",
+ "credit": "",
+ "photoH": 940
 }
