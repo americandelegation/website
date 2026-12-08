@@ -263,6 +263,40 @@
    "photoSize": "auto 140%",
    "photoPos": "6% 30%",
    "credit": "Photo: Dean Mouhtaropoulos / Getty Images"
+  },
+  "voices": {
+   "head": "Hyping or fighting?",
+   "quote": "They sounded like they were hyping each other up, but also like they were fighting a little bit.",
+   "who": "stafford",
+   "word": "Fire!",
+   "board": [
+    "HYPING",
+    "OR",
+    "FIGHTING"
+   ],
+   "at": 1554.0,
+   "points": [
+    [
+     "Senhit",
+     12
+    ],
+    [
+     "Flo Rida",
+     10
+    ],
+    [
+     "The backing track",
+     8
+    ],
+    [
+     "Taking turns",
+     0
+    ]
+   ],
+   "photo": "ep08/photo-performance.jpg",
+   "photoH": 860,
+   "photoPos": "29% 20%",
+   "credit": "Photo: Dean Mouhtaropoulos / Getty Images"
   }
  },
  "photo": "ep08/photo.jpg",

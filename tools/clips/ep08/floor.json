@@ -12,7 +12,8 @@
   "ep08/words-rap.json",
   "ep08/words-floor.json",
   "ep08/words-heels.json",
-  "ep08/words-voices.json"
+  "ep08/words-voices.json",
+  "ep08/words-vocals.json"
  ],
  "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
  "out": "/home/claude/clips08/Ep 08 Adrenalina - Clip - The floor 1080x1920",
@@ -31,12 +32,12 @@
    1545.95
   ],
   [
-   1554.0,
-   1566.6
+   1782.7,
+   1790.88
   ],
   [
-   1571.2,
-   1582.3
+   1802.5,
+   1817.6
   ]
  ],
  "who": [
@@ -72,8 +73,18 @@
   ],
   [
    1542.1,
-   1590,
+   1550,
    "Stafford"
+  ],
+  [
+   1770,
+   1810.6,
+   "Stafford"
+  ],
+  [
+   1810.6,
+   1822,
+   "John"
   ]
  ],
  "fix": {}
