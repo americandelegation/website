@@ -374,8 +374,8 @@ footer{margin-top:110px;border-top:1px solid rgba(201,206,242,.14);padding:64px 
 .vscore{text-align:center}.vscore span{display:block;font-size:64px;line-height:.85;color:var(--cream)}.vscore small{font-size:12px;font-weight:var(--wU);color:var(--soft)}
 .vrow:not(.shown) .vscore span{filter:blur(8px)}
 .vend .slot{position:relative;width:170px;height:90px;display:grid;place-items:center}
-.stamp{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;font-family:var(--T);font-size:26px;line-height:.95;color:var(--red);border:4px solid var(--red);border-radius:12px;padding:10px 14px;rotate:-8deg;opacity:0;scale:2.2;transition:opacity .25s,scale .45s cubic-bezier(.3,1.6,.5,1);background:var(--navy);text-align:center;width:max-content}
-.stamp.debated{color:var(--gold);border-color:var(--gold)}.stamp.not{color:var(--soft);border-color:var(--soft);white-space:normal;width:130px}
+.stamp{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;font-family:var(--T);font-size:26px;line-height:.95;color:var(--gold);border:4px solid var(--gold);border-radius:12px;padding:10px 14px;rotate:-8deg;opacity:0;scale:2.2;transition:opacity .25s,scale .45s cubic-bezier(.3,1.6,.5,1);background:var(--navy);text-align:center;width:max-content}
+.stamp.debated{color:var(--gold);border-color:var(--gold)}.stamp.not{color:var(--red);border-color:var(--red);white-space:normal;width:130px}
 .vrow.shown .stamp{opacity:1;scale:1}.vrow.shown .vend .btn{visibility:hidden}
 .vprev{font-size:13px;font-weight:var(--wU);text-decoration:underline;opacity:.85}
 .hero h1.two{font-size:76px;margin-right:-40px}
@@ -685,13 +685,13 @@ form.form.sent{background:none;box-shadow:none;padding:0;align-items:center}
 .vmid h3 a{color:inherit;text-decoration:none}
 .vmid h3 a:hover{text-decoration:underline}
 .chips li.bonus{background:rgba(198,151,49,.14)}
-.stamp.honorary{color:var(--gold);border-color:var(--gold);white-space:normal;width:150px}
+.stamp.honorary{color:var(--soft);border-color:var(--soft);white-space:normal;width:150px}
 @media (max-width:620px){.vtile{align-self:start}}
 /* Verdict stamp drawn like the episode-art stamps */
 .vrow .stamp{border:0;padding:0;background:none;width:200px;rotate:-7deg;line-height:0;white-space:normal}
 .vrow .stamp svg{display:block;width:100%;height:auto}
-.vrow .stamp.honorary{color:var(--gold)}
-.vrow .stamp.not{color:var(--soft);width:200px}
+.vrow .stamp.honorary{color:var(--soft)}
+.vrow .stamp.not{color:var(--red);width:200px}
 .vend .slot{width:210px}
 @media (max-width:620px){.vrow .stamp{width:170px}}
 .vscore small{white-space:nowrap}
