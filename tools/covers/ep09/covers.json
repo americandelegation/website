@@ -1,0 +1,135 @@
+{
+ "episode": "Episode 09",
+ "song": "Think About Things",
+ "from": "Rotterdam 2020",
+ "photo": "ep09/photo.jpg",
+ "photoPos": "50% 30%",
+ "credit": "Photo: Baldur Kristjáns / RÚV",
+ "photoH": 940,
+ "clips": {
+  "instruments": {
+   "head": "Is that sax made of cardboard?",
+   "quote": "I was excited to see this guy play sax. And then it was like a cardboard box.",
+   "who": "stafford",
+   "word": "Cardboard.",
+   "board": [
+    "FAKE",
+    "SAX",
+    "FOUND"
+   ],
+   "at": 1071.5,
+   "points": [
+    [
+     "The cardboard sax",
+     12
+    ],
+    [
+     "The fan",
+     10
+    ],
+    [
+     "The sweaters",
+     8
+    ],
+    [
+     "Real instruments",
+     0
+    ]
+   ],
+   "photoPos": "50% 25%"
+  },
+  "sweaters": {
+   "head": "Our faces, on sweaters.",
+   "quote": "I want us to do a version where we have our own pixelated faces on sweaters.",
+   "who": "stafford",
+   "word": "Sweaters.",
+   "board": [
+    "OUR",
+    "FACES",
+    "KNITTED"
+   ],
+   "at": 1153.5,
+   "points": [
+    [
+     "Pixel faces",
+     12
+    ],
+    [
+     "Teal knit",
+     10
+    ],
+    [
+     "No context",
+     8
+    ],
+    [
+     "Subtlety",
+     0
+    ]
+   ],
+   "photoPos": "52% 75%"
+  },
+  "crowe": {
+   "head": "Russell Crowe, Eurovision fan?",
+   "quote": "Russell Crowe tweets about it with a one-word endorsement: Song.",
+   "who": "john",
+   "word": "Song.",
+   "board": [
+    "RUSSELL",
+    "CROWE",
+    "APPROVES"
+   ],
+   "at": 338.8,
+   "points": [
+    [
+     "Russell Crowe",
+     12
+    ],
+    [
+     "Valentine's Day",
+     10
+    ],
+    [
+     "One word",
+     8
+    ],
+    [
+     "Les Mis",
+     0
+    ]
+   ],
+   "photoPos": "25% 30%"
+  },
+  "texting": {
+   "head": "Daði and I are texting.",
+   "quote": "I'll text him. We are in a texting relationship.",
+   "who": "stafford",
+   "word": "Texting.",
+   "board": [
+    "DAĐI",
+    "TEXT",
+    "ME BACK"
+   ],
+   "at": 487.4,
+   "points": [
+    [
+     "Daði",
+     12
+    ],
+    [
+     "Reykjavík",
+     10
+    ],
+    [
+     "The family app",
+     8
+    ],
+    [
+     "Read receipts",
+     0
+    ]
+   ],
+   "photoPos": "50% 15%"
+  }
+ }
+}

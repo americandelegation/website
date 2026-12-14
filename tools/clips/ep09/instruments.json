@@ -1,0 +1,59 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_ep09__think_about_things_american_delegation.wav",
+ "art": "/home/claude/website/site/img/think-about-things.jpg",
+ "kicker": "EPISODE 09  ·  THINK ABOUT THINGS",
+ "words": [
+  "ep09/words-crowe.json",
+  "ep09/words-texting.json",
+  "ep09/words-related.json",
+  "ep09/words-instruments.json",
+  "ep09/words-sweaters.json",
+  "ep09/words-sweaters2.json",
+  "ep09/words-sweaters3.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fix": {
+  "daddy.": "Daði.",
+  "daddy": "Daði",
+  "cuz": "'cause",
+  "dues": "douze"
+ },
+ "out": "/home/claude/clips09/Ep 09 Think About Things - Clip - Fake instruments 1080x1920",
+ "head": [
+  "Is that sax",
+  "made of cardboard?"
+ ],
+ "fadeout": 0.8,
+ "cuts": [
+  [
+   1037.2,
+   1047.5
+  ],
+  [
+   1060.3,
+   1079.1
+  ]
+ ],
+ "who": [
+  [
+   1030,
+   1046.9,
+   "Stafford"
+  ],
+  [
+   1046.9,
+   1047.8,
+   "John"
+  ],
+  [
+   1047.8,
+   1077.9,
+   "Stafford"
+  ],
+  [
+   1077.9,
+   1082,
+   "John"
+  ]
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_ep09__think_about_things_american_delegation.wav",
+ "art": "/home/claude/website/site/img/think-about-things.jpg",
+ "kicker": "EPISODE 09  ·  THINK ABOUT THINGS",
+ "words": [
+  "ep09/words-crowe.json",
+  "ep09/words-texting.json",
+  "ep09/words-related.json",
+  "ep09/words-instruments.json",
+  "ep09/words-sweaters.json",
+  "ep09/words-sweaters2.json",
+  "ep09/words-sweaters3.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fix": {
+  "daddy.": "Daði.",
+  "daddy": "Daði",
+  "cuz": "'cause",
+  "dues": "douze"
+ },
+ "out": "/home/claude/clips09/Ep 09 Think About Things - Clip - Texting Dadi 1080x1920",
+ "head": [
+  "Daði and I",
+  "are texting"
+ ],
+ "fadeout": 0.9,
+ "cuts": [
+  [
+   477.0,
+   491.1
+  ],
+  [
+   979.2,
+   1001.12
+  ]
+ ],
+ "who": [
+  [
+   470,
+   484.3,
+   "Stafford"
+  ],
+  [
+   484.3,
+   487.4,
+   "John"
+  ],
+  [
+   487.4,
+   489.5,
+   "Stafford"
+  ],
+  [
+   489.5,
+   489.95,
+   "John"
+  ],
+  [
+   489.95,
+   492,
+   "Stafford"
+  ],
+  [
+   975,
+   982.6,
+   "John"
+  ],
+  [
+   982.6,
+   986.3,
+   "Stafford"
+  ],
+  [
+   986.3,
+   996.6,
+   "John"
+  ],
+  [
+   996.6,
+   997.8,
+   "Stafford"
+  ],
+  [
+   997.8,
+   998.6,
+   "John"
+  ],
+  [
+   998.6,
+   1003,
+   "Stafford"
+  ]
+ ]
+}

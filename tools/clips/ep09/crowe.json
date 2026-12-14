@@ -1,0 +1,74 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_ep09__think_about_things_american_delegation.wav",
+ "art": "/home/claude/website/site/img/think-about-things.jpg",
+ "kicker": "EPISODE 09  ·  THINK ABOUT THINGS",
+ "words": [
+  "ep09/words-crowe.json",
+  "ep09/words-texting.json",
+  "ep09/words-related.json",
+  "ep09/words-instruments.json",
+  "ep09/words-sweaters.json",
+  "ep09/words-sweaters2.json",
+  "ep09/words-sweaters3.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fix": {
+  "daddy.": "Daði.",
+  "daddy": "Daði",
+  "cuz": "'cause",
+  "dues": "douze"
+ },
+ "out": "/home/claude/clips09/Ep 09 Think About Things - Clip - Russell Crowe 1080x1920",
+ "head": [
+  "Russell Crowe,",
+  "Eurovision fan?"
+ ],
+ "fadeout": 0.8,
+ "cuts": [
+  [
+   326.6,
+   334.0
+  ],
+  [
+   338.8,
+   371.7
+  ]
+ ],
+ "who": [
+  [
+   320,
+   353.0,
+   "John"
+  ],
+  [
+   353.0,
+   355.0,
+   "Stafford"
+  ],
+  [
+   355.0,
+   356.4,
+   "John"
+  ],
+  [
+   356.4,
+   361.9,
+   "Stafford"
+  ],
+  [
+   361.9,
+   367.1,
+   "John"
+  ],
+  [
+   367.1,
+   369.2,
+   "Stafford"
+  ],
+  [
+   369.2,
+   373,
+   "John"
+  ]
+ ]
+}

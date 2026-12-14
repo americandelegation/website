@@ -1,0 +1,70 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_ep09__think_about_things_american_delegation.wav",
+ "art": "/home/claude/website/site/img/think-about-things.jpg",
+ "kicker": "EPISODE 09  ·  THINK ABOUT THINGS",
+ "words": [
+  "ep09/words-crowe.json",
+  "ep09/words-texting.json",
+  "ep09/words-related.json",
+  "ep09/words-instruments.json",
+  "ep09/words-sweaters.json",
+  "ep09/words-sweaters2.json",
+  "ep09/words-sweaters3.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fix": {
+  "daddy.": "Daði.",
+  "daddy": "Daði",
+  "cuz": "'cause",
+  "dues": "douze"
+ },
+ "out": "/home/claude/clips09/Ep 09 Think About Things - Clip - Face sweaters 1080x1920",
+ "head": [
+  "Our faces,",
+  "on sweaters"
+ ],
+ "fadeout": 0.8,
+ "cuts": [
+  [
+   1145.3,
+   1177.85
+  ]
+ ],
+ "who": [
+  [
+   1140,
+   1152.6,
+   "John"
+  ],
+  [
+   1152.6,
+   1165.6,
+   "Stafford"
+  ],
+  [
+   1165.6,
+   1168.2,
+   "John"
+  ],
+  [
+   1168.2,
+   1170.1,
+   "Stafford"
+  ],
+  [
+   1170.1,
+   1171.1,
+   "John"
+  ],
+  [
+   1171.1,
+   1173.3,
+   "Stafford"
+  ],
+  [
+   1173.3,
+   1180,
+   "John"
+  ]
+ ]
+}
