@@ -1,0 +1,66 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_ep09__think_about_things_american_delegation.wav",
+ "art": "/home/claude/website/site/img/think-about-things.jpg",
+ "kicker": "EPISODE 09  ·  THINK ABOUT THINGS",
+ "words": [
+  "ep09/words-crowe.json",
+  "ep09/words-texting.json",
+  "ep09/words-related.json",
+  "ep09/words-instruments.json",
+  "ep09/words-sweaters.json",
+  "ep09/words-sweaters2.json",
+  "ep09/words-sweaters3.json",
+  "ep09/words-men.json",
+  "ep09/words-men2.json",
+  "ep09/words-bass.json",
+  "ep09/words-name.json",
+  "ep09/words-nephew.json",
+  "ep09/words-mom.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fix": {
+  "daddy.": "Daði.",
+  "daddy": "Daði",
+  "cuz": "'cause",
+  "dues": "douze"
+ },
+ "out": "/home/claude/clips09/Ep 09 Think About Things - Clip - Shout out to the nephew 1080x1920",
+ "head": [
+  "Do you",
+  "hate him?"
+ ],
+ "fadeout": 0.8,
+ "cuts": [
+  [
+   859.0,
+   893.3
+  ]
+ ],
+ "who": [
+  [
+   855,
+   877.8,
+   "John"
+  ],
+  [
+   877.8,
+   879.05,
+   "Stafford"
+  ],
+  [
+   879.05,
+   886.6,
+   "John"
+  ],
+  [
+   886.6,
+   890.28,
+   "Stafford"
+  ],
+  [
+   890.28,
+   895,
+   "John"
+  ]
+ ]
+}

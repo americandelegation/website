@@ -130,6 +130,161 @@
     ]
    ],
    "photoPos": "50% 15%"
+  },
+  "men": {
+   "head": "Just like all the men I date.",
+   "quote": "It's me. Just like all the men I date say, it's me.",
+   "who": "john",
+   "word": "It's me.",
+   "board": [
+    "IT'S",
+    "ME",
+    "AGAIN"
+   ],
+   "at": 163.5,
+   "points": [
+    [
+     "Self-awareness",
+     12
+    ],
+    [
+     "The transitions",
+     10
+    ],
+    [
+     "Rotterdam",
+     8
+    ],
+    [
+     "The men",
+     0
+    ]
+   ],
+   "photoPos": "50% 30%"
+  },
+  "bass": {
+   "head": "Justice for the basses.",
+   "quote": "As far as baritone basses, we never get our place in the sun.",
+   "who": "stafford",
+   "word": "Bass.",
+   "board": [
+    "BASSES",
+    "DESERVE",
+    "BETTER"
+   ],
+   "at": 783.0,
+   "points": [
+    [
+     "Basses",
+     12
+    ],
+    [
+     "Low notes",
+     10
+    ],
+    [
+     "Background vocals",
+     8
+    ],
+    [
+     "Tenors",
+     0
+    ]
+   ],
+   "photoPos": "50% 30%"
+  },
+  "name": {
+   "head": "Say Gagnamagnið three times fast.",
+   "quote": "Iceland, be kind to me. I am trying, I promise.",
+   "who": "john",
+   "word": "Gagnamagnið.",
+   "board": [
+    "SAY",
+    "IT",
+    "RIGHT"
+   ],
+   "at": 376.5,
+   "points": [
+    [
+     "Trying",
+     12
+    ],
+    [
+     "Promising",
+     10
+    ],
+    [
+     "Getting it right",
+     8
+    ],
+    [
+     "Saying it once",
+     0
+    ]
+   ],
+   "photoPos": "50% 30%"
+  },
+  "nephew": {
+   "head": "Do you hate him?",
+   "quote": "I'm obsessed with this person and I've not mentioned him once.",
+   "who": "john",
+   "word": "Nephew.",
+   "board": [
+    "SHOUT",
+    "OUT",
+    "NEPHEW"
+   ],
+   "at": 880.2,
+   "points": [
+    [
+     "The nephew",
+     12
+    ],
+    [
+     "Episode nine",
+     10
+    ],
+    [
+     "Being an uncle",
+     8
+    ],
+    [
+     "Mentioning him",
+     0
+    ]
+   ],
+   "photoPos": "50% 30%"
+  },
+  "mom": {
+   "head": "What would our moms do?",
+   "quote": "I wonder if we should rename this the What would our moms do test.",
+   "who": "john",
+   "word": "Moms.",
+   "board": [
+    "CALL",
+    "YOUR",
+    "MOM"
+   ],
+   "at": 1453.3,
+   "points": [
+    [
+     "Our moms",
+     12
+    ],
+    [
+     "Casual viewers",
+     10
+    ],
+    [
+     "Campy",
+     8
+    ],
+    [
+     "Picking up the phone",
+     0
+    ]
+   ],
+   "photoPos": "50% 30%"
   }
  }
 }

@@ -1,0 +1,66 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_ep09__think_about_things_american_delegation.wav",
+ "art": "/home/claude/website/site/img/think-about-things.jpg",
+ "kicker": "EPISODE 09  ·  THINK ABOUT THINGS",
+ "words": [
+  "ep09/words-crowe.json",
+  "ep09/words-texting.json",
+  "ep09/words-related.json",
+  "ep09/words-instruments.json",
+  "ep09/words-sweaters.json",
+  "ep09/words-sweaters2.json",
+  "ep09/words-sweaters3.json",
+  "ep09/words-men.json",
+  "ep09/words-men2.json",
+  "ep09/words-bass.json",
+  "ep09/words-name.json",
+  "ep09/words-nephew.json",
+  "ep09/words-mom.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fix": {
+  "daddy.": "Daði.",
+  "daddy": "Daði",
+  "cuz": "'cause",
+  "dues": "douze"
+ },
+ "out": "/home/claude/clips09/Ep 09 Think About Things - Clip - All the men I date 1080x1920",
+ "head": [
+  "Just like all",
+  "the men I date"
+ ],
+ "fadeout": 1.0,
+ "cuts": [
+  [
+   157.8,
+   182.4
+  ]
+ ],
+ "who": [
+  [
+   150,
+   163.45,
+   "Stafford"
+  ],
+  [
+   163.45,
+   167.5,
+   "John"
+  ],
+  [
+   167.5,
+   171.5,
+   "Stafford"
+  ],
+  [
+   171.5,
+   178.5,
+   "John"
+  ],
+  [
+   178.5,
+   183,
+   "Stafford"
+  ]
+ ]
+}

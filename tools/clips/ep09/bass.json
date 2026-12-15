@@ -1,0 +1,80 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_ep09__think_about_things_american_delegation.wav",
+ "art": "/home/claude/website/site/img/think-about-things.jpg",
+ "kicker": "EPISODE 09  ·  THINK ABOUT THINGS",
+ "words": [
+  "ep09/words-crowe.json",
+  "ep09/words-texting.json",
+  "ep09/words-related.json",
+  "ep09/words-instruments.json",
+  "ep09/words-sweaters.json",
+  "ep09/words-sweaters2.json",
+  "ep09/words-sweaters3.json",
+  "ep09/words-men.json",
+  "ep09/words-men2.json",
+  "ep09/words-bass.json",
+  "ep09/words-name.json",
+  "ep09/words-nephew.json",
+  "ep09/words-mom.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fix": {
+  "daddy.": "Daði.",
+  "daddy": "Daði",
+  "cuz": "'cause",
+  "dues": "douze"
+ },
+ "out": "/home/claude/clips09/Ep 09 Think About Things - Clip - Bass vs tenor 1080x1920",
+ "head": [
+  "Justice for",
+  "the basses"
+ ],
+ "fadeout": 0.8,
+ "cuts": [
+  [
+   759.2,
+   771.4
+  ],
+  [
+   778.6,
+   815.0
+  ]
+ ],
+ "who": [
+  [
+   755,
+   772,
+   "John"
+  ],
+  [
+   778,
+   800.3,
+   "Stafford"
+  ],
+  [
+   800.3,
+   804.5,
+   "John"
+  ],
+  [
+   804.5,
+   809.2,
+   "Stafford"
+  ],
+  [
+   809.2,
+   810.05,
+   "John"
+  ],
+  [
+   810.05,
+   812.2,
+   "Stafford"
+  ],
+  [
+   812.2,
+   816,
+   "John"
+  ]
+ ]
+}
