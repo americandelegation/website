@@ -1,0 +1,72 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_-_ep10__waterline_american_delegation_2.wav",
+ "art": "/home/claude/website/site/img/waterline.jpg",
+ "kicker": "EPISODE 10  ·  WATERLINE",
+ "words": [
+  "ep10/words-celine.json",
+  "ep10/words-bandana.json",
+  "ep10/words-hair.json",
+  "ep10/words-fountain.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fix": {},
+ "out": "/home/claude/clips10/Ep 10 Waterline - Clip - The heartbreak haircut 1080x1920",
+ "head": [
+  "The heartbreak",
+  "haircut"
+ ],
+ "fadeout": 1.0,
+ "cuts": [
+  [
+   1338.3,
+   1380.6
+  ]
+ ],
+ "who": [
+  [
+   1335,
+   1348.9,
+   "John"
+  ],
+  [
+   1348.9,
+   1350.3,
+   "Stafford"
+  ],
+  [
+   1350.3,
+   1357.3,
+   "John"
+  ],
+  [
+   1357.3,
+   1366.55,
+   "Stafford"
+  ],
+  [
+   1366.55,
+   1368.7,
+   "John"
+  ],
+  [
+   1368.7,
+   1370.95,
+   "Stafford"
+  ],
+  [
+   1370.95,
+   1374.2,
+   "John"
+  ],
+  [
+   1374.2,
+   1375.05,
+   "Stafford"
+  ],
+  [
+   1375.05,
+   1384,
+   "John"
+  ]
+ ]
+}

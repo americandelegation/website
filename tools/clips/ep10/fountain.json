@@ -1,0 +1,42 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_-_ep10__waterline_american_delegation_2.wav",
+ "art": "/home/claude/website/site/img/waterline.jpg",
+ "kicker": "EPISODE 10  ·  WATERLINE",
+ "words": [
+  "ep10/words-celine.json",
+  "ep10/words-bandana.json",
+  "ep10/words-hair.json",
+  "ep10/words-fountain.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fix": {},
+ "out": "/home/claude/clips10/Ep 10 Waterline - Clip - The fountain 1080x1920",
+ "head": [
+  "They brought",
+  "a whole fountain"
+ ],
+ "fadeout": 0.9,
+ "cuts": [
+  [
+   1509.0,
+   1558.0
+  ]
+ ],
+ "who": [
+  [
+   1500,
+   1534.3,
+   "Stafford"
+  ],
+  [
+   1534.3,
+   1535.3,
+   "John"
+  ],
+  [
+   1535.3,
+   1558,
+   "Stafford"
+  ]
+ ]
+}

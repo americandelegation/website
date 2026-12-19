@@ -1,0 +1,47 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_edit_-_ep10__waterline_american_delegation_2.wav",
+ "art": "/home/claude/website/site/img/waterline.jpg",
+ "kicker": "EPISODE 10  ·  WATERLINE",
+ "words": [
+  "ep10/words-celine.json",
+  "ep10/words-bandana.json",
+  "ep10/words-hair.json",
+  "ep10/words-fountain.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fix": {},
+ "out": "/home/claude/clips10/Ep 10 Waterline - Clip - Celine calls bedtime 1080x1920",
+ "head": [
+  "Céline Dion,",
+  "house mom"
+ ],
+ "fadeout": 0.9,
+ "cuts": [
+  [
+   273.2,
+   308.5
+  ]
+ ],
+ "who": [
+  [
+   270,
+   277.22,
+   "John"
+  ],
+  [
+   277.22,
+   292.3,
+   "Stafford"
+  ],
+  [
+   292.3,
+   307.3,
+   "John"
+  ],
+  [
+   307.3,
+   310,
+   "Stafford"
+  ]
+ ]
+}

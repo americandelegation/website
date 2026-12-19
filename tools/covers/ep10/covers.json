@@ -1,0 +1,135 @@
+{
+ "episode": "Episode 10",
+ "song": "Waterline",
+ "from": "Baku 2012",
+ "photo": "ep10/photo.jpg",
+ "photoPos": "50% 25%",
+ "credit": "",
+ "photoH": 940,
+ "clips": {
+  "fountain": {
+   "head": "They brought a whole fountain.",
+   "quote": "Then they hop off that platform and there's water. It's a full fountain.",
+   "who": "stafford",
+   "word": "Fountain.",
+   "board": [
+    "FULL",
+    "FOUNTAIN",
+    "SPLASH"
+   ],
+   "at": 1524.8,
+   "points": [
+    [
+     "The fountain",
+     12
+    ],
+    [
+     "The flips",
+     10
+    ],
+    [
+     "The heart",
+     8
+    ],
+    [
+     "Taylor's dribble",
+     0
+    ]
+   ],
+   "photoPos": "50% 25%"
+  },
+  "hair": {
+   "head": "The heartbreak haircut.",
+   "quote": "I change my hair every time I go through some sort of heartbreak. You just can't see it.",
+   "who": "john",
+   "word": "Heartbreak.",
+   "board": [
+    "NEW",
+    "HAIR",
+    "WHO DIS"
+   ],
+   "at": 1366.6,
+   "points": [
+    [
+     "Growth",
+     12
+    ],
+    [
+     "A new album",
+     10
+    ],
+    [
+     "Flat hair",
+     8
+    ],
+    [
+     "Visible change",
+     0
+    ]
+   ],
+   "photoPos": "50% 20%"
+  },
+  "bandana": {
+   "head": "John and Jedward are besties.",
+   "quote": "We're not besties, but they know me.",
+   "who": "john",
+   "word": "Besties.",
+   "board": [
+    "JEDWARD",
+    "NOTICED",
+    "JOHN"
+   ],
+   "at": 643.8,
+   "points": [
+    [
+     "Necktie bandana",
+     12
+    ],
+    [
+     "The photo",
+     10
+    ],
+    [
+     "The tag",
+     8
+    ],
+    [
+     "A reply",
+     0
+    ]
+   ],
+   "photoPos": "50% 25%"
+  },
+  "celine": {
+   "head": "Céline Dion, house mom.",
+   "quote": "Hey, look, it is 11 p.m. It is bedtime, children.",
+   "who": "john",
+   "word": "Bedtime.",
+   "board": [
+    "LIGHTS",
+    "OUT",
+    "CHILDREN"
+   ],
+   "at": 296.0,
+   "points": [
+    [
+     "Céline",
+     12
+    ],
+    [
+     "Gravitas",
+     10
+    ],
+    [
+     "Down to clown",
+     8
+    ],
+    [
+     "Staying up",
+     0
+    ]
+   ],
+   "photoPos": "50% 25%"
+  }
+ }
+}
