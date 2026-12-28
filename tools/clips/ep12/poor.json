@@ -1,0 +1,60 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_-_ep12__aphrodisiac_american_delegation.wav",
+ "art": "/home/claude/website/site/img/aphrodisiac.jpg",
+ "kicker": "EPISODE 12  ·  APHRODISIAC",
+ "words": [
+  "ep12/words-venus.json",
+  "ep12/words-poor.json",
+  "ep12/words-callback.json",
+  "ep12/words-tonight.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "head": [
+  "You can be broke",
+  "and still dance"
+ ],
+ "cuts": [
+  [
+   1573.0,
+   1614.0
+  ],
+  [
+   1798.4,
+   1806.0
+  ]
+ ],
+ "fadeout": 0.8,
+ "who": [
+  [
+   1570,
+   1592.8,
+   "John"
+  ],
+  [
+   1592.8,
+   1597.9,
+   "Stafford"
+  ],
+  [
+   1597.9,
+   1614,
+   "John"
+  ],
+  [
+   1798,
+   1801.5,
+   "Stafford"
+  ],
+  [
+   1801.5,
+   1806,
+   "John"
+  ]
+ ],
+ "fix": {
+  "get": "give",
+  "cuz": "because",
+  "copy": "caveat"
+ },
+ "out": "/home/claude/clips12/Ep 12 Aphrodisiac - Clip - You can be broke and still dance 1080x1920"
+}

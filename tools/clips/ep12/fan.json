@@ -1,0 +1,60 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_-_ep12__aphrodisiac_american_delegation.wav",
+ "art": "/home/claude/website/site/img/aphrodisiac.jpg",
+ "kicker": "EPISODE 12  ·  APHRODISIAC",
+ "words": [
+  "ep12/words-venus.json",
+  "ep12/words-poor.json",
+  "ep12/words-callback.json",
+  "ep12/words-tonight.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "head": [
+  "Just bring",
+  "a fan"
+ ],
+ "cuts": [
+  [
+   1345.2,
+   1354.6
+  ],
+  [
+   1361.0,
+   1389.2
+  ]
+ ],
+ "fadeout": 0.9,
+ "who": [
+  [
+   1340,
+   1376.5,
+   "Stafford"
+  ],
+  [
+   1376.5,
+   1380.5,
+   "John"
+  ],
+  [
+   1380.5,
+   1385.6,
+   "Stafford"
+  ],
+  [
+   1385.6,
+   1390,
+   "John"
+  ]
+ ],
+ "fix": {
+  "Ella": "Eleftheria",
+  "Tharia": null,
+  "Slomo.": "SloMo.",
+  "Slomo,": "SloMo,",
+  "Soho,": "Soho,",
+  "our": null,
+  "fault.": "fine.",
+  "Beyonce": "Beyoncé"
+ },
+ "out": "/home/claude/clips12/Ep 12 Aphrodisiac - Clip - Just bring a fan 1080x1920"
+}

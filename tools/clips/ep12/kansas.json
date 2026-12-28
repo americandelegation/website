@@ -1,0 +1,61 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_srj_-_ep12__aphrodisiac_american_delegation.wav",
+ "art": "/home/claude/website/site/img/aphrodisiac.jpg",
+ "kicker": "EPISODE 12  ·  APHRODISIAC",
+ "words": [
+  "ep12/words-venus.json",
+  "ep12/words-poor.json",
+  "ep12/words-callback.json",
+  "ep12/words-tonight.json"
+ ],
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "head": [
+  "Kansas",
+  "catching strays"
+ ],
+ "cuts": [
+  [
+   1296.12,
+   1332.7
+  ]
+ ],
+ "fadeout": 0.9,
+ "who": [
+  [
+   1290,
+   1305.95,
+   "Stafford"
+  ],
+  [
+   1305.95,
+   1307.5,
+   "John"
+  ],
+  [
+   1307.5,
+   1321.9,
+   "Stafford"
+  ],
+  [
+   1321.9,
+   1322.9,
+   "John"
+  ],
+  [
+   1322.9,
+   1325.2,
+   "Stafford"
+  ],
+  [
+   1325.2,
+   1333,
+   "John"
+  ]
+ ],
+ "fix": {
+  "Straits": "strays",
+  "Straits,": "strays,",
+  "Catching": "catching"
+ },
+ "out": "/home/claude/clips12/Ep 12 Aphrodisiac - Clip - Kansas catching strays 1080x1920"
+}
