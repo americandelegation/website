@@ -433,25 +433,22 @@ function listView(el){const t=today();const days=[...new Set(D.map(dayOf).filter
  if(!days.length){el.append(h("div",{class:"card empty"},"Nothing planned yet."));return}
  days.forEach(d=>{const its=itemsOn(d);el.append(h("div",{class:"dayh"},fmtL(d),h("span",{},NOTES[d]||"")),h("div",{class:"card lst"},...its.map(liBtn)))})}
 V.bankEp="all";
-function bankView(el){const all=D.filter(r=>r.bank);const eps=[...new Set(all.map(clipEp).filter(Boolean))].sort((a,b)=>(b.startsWith("s2")-a.startsWith("s2"))||b.localeCompare(a));
- const f=V.bankEp;const items=all.filter(r=>f==="all"||f==="arch"||clipEp(r)===f);
- el.append(h("div",{class:"tabs"},h("button",{class:f==="all"?"on":"",onclick:()=>{V.bankEp="all";rPosts()}},"All episodes"),...eps.map(k=>h("button",{class:f===k?"on":"",onclick:()=>{V.bankEp=k;rPosts()}},epLabel(k))),h("button",{class:f==="arch"?"on":"",onclick:()=>{V.bankEp="arch";rPosts()}},"Archived")));
+function bankView(el){const all=D.filter(r=>r.bank);const eps=[...new Set(all.filter(r=>!isArch(r)).map(clipEp).filter(Boolean))].sort((a,b)=>(b.startsWith("s2")-a.startsWith("s2"))||b.localeCompare(a));
+ if(V.bankEp!=="all"&&V.bankEp!=="arch"&&!eps.includes(V.bankEp))V.bankEp="all";const f=V.bankEp;const items=all.filter(r=>f==="all"||f==="arch"||clipEp(r)===f);
+ el.append(h("div",{class:"tabs"},h("button",{class:f==="all"?"on":"",onclick:()=>{V.bankEp="all";rPosts()}},"All episodes"),...(eps.length>1?eps.map(k=>h("button",{class:f===k?"on":"",onclick:()=>{V.bankEp=k;rPosts()}},epLabel(k))):[]),all.some(isArch)?h("button",{class:f==="arch"?"on":"",onclick:()=>{V.bankEp="arch";rPosts()}},"Archived"):""));
  if(f==="arch"){const a=all.filter(isArch);el.append(a.length?h("div",{class:"card lst"},...a.map(r=>bankRow(r))):h("div",{class:"card empty"},"Nothing archived."));return}
  const free=items.filter(r=>!rv(r)),sch=items.filter(r=>rv(r)&&!isArch(r));
  el.append(h("div",{class:"dayh"},"Not scheduled",h("span",{},free.length+"")));
  el.append(free.length?h("div",{class:"card lst"},...free.map(r=>bankRow(r))):h("div",{class:"card empty"},"Every clip has a day."));
  if(sch.length){el.append(h("div",{class:"dayh"},"Scheduled",h("span",{},sch.length+"")),h("div",{class:"card lst"},...sch.sort((a,b)=>dayOf(a).localeCompare(dayOf(b))).map(r=>bankRow(r))))}
- el.append(h("p",{class:"mt",style:"margin-top:14px"},"On a phone, swipe a clip left to archive it."))}
+}
 function archive(r,on){put("reel",pid(r),on?"x":null);render();toast(on?"Archived":"Back in the Reel bank")}
 function bankRow(r){const th=thumbOf(r);const arch=isArch(r);const d=arch?"":rv(r);const ep=clipEp(r);
  const stop=f=>e=>{e.stopPropagation();f()};
- const row=h("div",{class:"li",role:"button",tabindex:"0",onclick:()=>openPost(r),style:"touch-action:pan-y;transition:transform .15s"},th?h("img",{src:th,alt:"",style:"width:46px;height:58px;object-fit:cover;object-position:center top;border-radius:8px;flex:none"}):"",
+ const row=h("div",{class:"li",role:"button",tabindex:"0",onclick:()=>openPost(r)"},th?h("img",{src:th,alt:"",style:"width:46px;height:58px;object-fit:cover;object-position:center top;border-radius:8px;flex:none"}):"",
   h("div",{style:"min-width:0;flex:1"},h("div",{class:"tt"},r.title),h("div",{class:"sm"},[ep?epLabel(ep):"",d?"Scheduled for "+fmtS(d):""].filter(Boolean).join(" · ")),
    h("div",{class:"acts2"},r.v&&r.v[0]&&r.v[0].cap?h("button",{onclick:stop(()=>copyText(r.v[0].cap,"Caption"))},"Copy caption"):"",h("button",{onclick:stop(()=>openPost(r))},d?"Change day":"Pick a day"),h("button",{onclick:stop(()=>archive(r,!arch))},arch?"Restore":"Archive"))),
   d?h("span",{class:"stt Booked"},fmtS(d).split(",")[0]+" "+pd(d).getUTCDate()):"");
- let x0=null,dx=0;row.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;dx=0},{passive:true});
- row.addEventListener("touchmove",e=>{if(x0===null)return;dx=Math.min(0,e.touches[0].clientX-x0);row.style.transform=`translateX(${dx}px)`},{passive:true});
- row.addEventListener("touchend",()=>{if(dx<-90)archive(r,!arch);else row.style.transform="";x0=null});
  return row}
 /* drawer */
 function openDrawer(head,body){const dh=$("#dh"),db=$("#db");dh.textContent="";db.textContent="";dh.append(...head,h("button",{class:"x","aria-label":"Close",onclick:closeDrawer},"×"));db.append(...body);document.getElementById("dwrap").classList.add("open");db.scrollTop=0}
