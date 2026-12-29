@@ -1,0 +1,74 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_edit_-_0201_-_snap_american_delegation_6.wav",
+ "art": "/home/claude/website/site/img/snap.jpg",
+ "kicker": "SEASON 2 \u00b7 EPISODE 01  \u00b7  SNAP",
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fadeout": 0.9,
+ "head": [
+  "Where is",
+  "Wisconsin?"
+ ],
+ "cuts": [
+  [
+   572.3,
+   612.3
+  ]
+ ],
+ "who": [
+  [
+   570,
+   574.4,
+   "Stafford"
+  ],
+  [
+   574.4,
+   578.2,
+   "John"
+  ],
+  [
+   578.2,
+   589.7,
+   "Stafford"
+  ],
+  [
+   589.7,
+   590.6,
+   "John"
+  ],
+  [
+   590.6,
+   597.9,
+   "Stafford"
+  ],
+  [
+   597.9,
+   599.1,
+   "John"
+  ],
+  [
+   599.1,
+   607.8,
+   "Stafford"
+  ],
+  [
+   607.8,
+   611.6,
+   "John"
+  ],
+  [
+   611.6,
+   613,
+   "Stafford"
+  ]
+ ],
+ "fix": {
+  "Surprised.": "Surprise."
+ },
+ "out": "/home/claude/clipss201/S2 Ep 01 Snap - Clip - Where is Wisconsin 1080x1920",
+ "words": [
+  "s201/words-cargo.json",
+  "s201/words-guitar.json",
+  "s201/words-wisc.json",
+  "s201/words-titanic.json"
+ ]
+}

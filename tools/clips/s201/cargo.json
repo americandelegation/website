@@ -1,0 +1,74 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_edit_-_0201_-_snap_american_delegation_6.wav",
+ "art": "/home/claude/website/site/img/snap.jpg",
+ "kicker": "SEASON 2 \u00b7 EPISODE 01  \u00b7  SNAP",
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fadeout": 0.9,
+ "head": [
+  "Where do the",
+  "Post-its go?"
+ ],
+ "cuts": [
+  [
+   2046.0,
+   2090.3
+  ]
+ ],
+ "who": [
+  [
+   2040,
+   2053,
+   "John"
+  ],
+  [
+   2053,
+   2054.5,
+   "Stafford"
+  ],
+  [
+   2054.5,
+   2063,
+   "John"
+  ],
+  [
+   2063,
+   2066.4,
+   "Stafford"
+  ],
+  [
+   2066.4,
+   2071.7,
+   "John"
+  ],
+  [
+   2071.7,
+   2079.3,
+   "Stafford"
+  ],
+  [
+   2079.3,
+   2087.5,
+   "John"
+  ],
+  [
+   2087.5,
+   2091,
+   "Stafford"
+  ]
+ ],
+ "fix": {
+  "too": "Touch\u00e9.",
+  "shy": null,
+  "post": "Post-it",
+  "-it": null,
+  "around": "pants.",
+  "Touche.": "Touch\u00e9."
+ },
+ "out": "/home/claude/clipss201/S2 Ep 01 Snap - Clip - Where do the Post-its go 1080x1920",
+ "words": [
+  "s201/words-cargo.json",
+  "s201/words-guitar.json",
+  "s201/words-wisc.json",
+  "s201/words-titanic.json"
+ ]
+}

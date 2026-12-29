@@ -1,0 +1,75 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_edit_-_0201_-_snap_american_delegation_6.wav",
+ "art": "/home/claude/website/site/img/snap.jpg",
+ "kicker": "SEASON 2 \u00b7 EPISODE 01  \u00b7  SNAP",
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fadeout": 0.9,
+ "head": [
+  "Draw me like",
+  "your French girls"
+ ],
+ "cuts": [
+  [
+   894.8,
+   938.1
+  ]
+ ],
+ "who": [
+  [
+   894,
+   898.7,
+   "Stafford"
+  ],
+  [
+   898.7,
+   910.3,
+   "John"
+  ],
+  [
+   910.3,
+   913.4,
+   "Stafford"
+  ],
+  [
+   913.4,
+   923.8,
+   "John"
+  ],
+  [
+   923.8,
+   926.5,
+   "Stafford"
+  ],
+  [
+   926.5,
+   931.3,
+   "John"
+  ],
+  [
+   931.3,
+   933.7,
+   "Stafford"
+  ],
+  [
+   933.7,
+   939,
+   "John"
+  ]
+ ],
+ "fix": {
+  "me": "draw",
+  "drumming": "me",
+  "Titanic,": "Titanique,",
+  "Titanic.": "Titanique.",
+  "OK,": "okay,",
+  "still": "stole",
+  "live": "that"
+ },
+ "out": "/home/claude/clipss201/S2 Ep 01 Snap - Clip - Draw me like your French girls 1080x1920",
+ "words": [
+  "s201/words-cargo.json",
+  "s201/words-guitar.json",
+  "s201/words-wisc.json",
+  "s201/words-titanic.json"
+ ]
+}

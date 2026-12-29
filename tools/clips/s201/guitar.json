@@ -1,0 +1,40 @@
+{
+ "audio": "/mnt/user-data/uploads/riverside_edit_-_0201_-_snap_american_delegation_6.wav",
+ "art": "/home/claude/website/site/img/snap.jpg",
+ "kicker": "SEASON 2 \u00b7 EPISODE 01  \u00b7  SNAP",
+ "bumper": "/mnt/user-data/uploads/The American Delegation/2 Instagram and social/Outro bumper/AD outro bumper - 9x16 safe area 1080x1920.mp4",
+ "fadeout": 0.9,
+ "head": [
+  "She was done",
+  "with the guitar"
+ ],
+ "cuts": [
+  [
+   1764.2,
+   1788.5
+  ]
+ ],
+ "who": [
+  [
+   1755,
+   1787.1,
+   "Stafford"
+  ],
+  [
+   1787.1,
+   1789,
+   "John"
+  ]
+ ],
+ "fix": {
+  "It's": "That's",
+  "fine,": "funny,"
+ },
+ "out": "/home/claude/clipss201/S2 Ep 01 Snap - Clip - Done with the guitar 1080x1920",
+ "words": [
+  "s201/words-cargo.json",
+  "s201/words-guitar.json",
+  "s201/words-wisc.json",
+  "s201/words-titanic.json"
+ ]
+}
