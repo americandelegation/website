@@ -1,0 +1,131 @@
+{
+ "episode": "Episode 12",
+ "song": "Aphrodisiac",
+ "from": "Baku 2012",
+ "photo": "ep12/photo.jpg",
+ "photoPos": "50% 30%",
+ "credit": "Photo: Pablo Blazquez Dominguez / Getty Images",
+ "photoH": 940,
+ "clips": {
+  "fan": {
+   "head": "Just bring a fan.",
+   "quote": "I just love fans. Just bring a fan.",
+   "who": "stafford",
+   "word": "Fan.",
+   "board": [
+    "JUST",
+    "BRING",
+    "A FAN"
+   ],
+   "at": 1345.2,
+   "points": [
+    [
+     "The fan",
+     12
+    ],
+    [
+     "Hair movement",
+     10
+    ],
+    [
+     "Beyoncé energy",
+     8
+    ],
+    [
+     "No fan",
+     0
+    ]
+   ]
+  },
+  "kansas": {
+   "head": "Kansas catching strays.",
+   "quote": "You are Azerbaijan. Why are you sounding like Kansas?",
+   "who": "stafford",
+   "word": "Kansas.",
+   "board": [
+    "SORRY",
+    "NOT",
+    "SORRY"
+   ],
+   "at": 1296.1,
+   "points": [
+    [
+     "A culture",
+     12
+    ],
+    [
+     "Your own sound",
+     10
+    ],
+    [
+     "Generic pop",
+     2
+    ],
+    [
+     "Kansas",
+     0
+    ]
+   ]
+  },
+  "poor": {
+   "head": "Broke and still dancing.",
+   "quote": "I say this knowing they are in a financial crisis.",
+   "who": "john",
+   "word": "Choreo.",
+   "board": [
+    "PAINT",
+    "BY",
+    "NUMBERS"
+   ],
+   "at": 1573.0,
+   "points": [
+    [
+     "Commitment",
+     12
+    ],
+    [
+     "The energy",
+     10
+    ],
+    [
+     "Originality",
+     4
+    ],
+    [
+     "The budget",
+     0
+    ]
+   ]
+  },
+  "tonight": {
+   "head": "It depends who you’re with.",
+   "quote": "I guess it depends on who you’re with.",
+   "who": "john",
+   "word": "Tonight.",
+   "board": [
+    "ASK",
+    "ME",
+    "LATER"
+   ],
+   "at": 2183.4,
+   "points": [
+    [
+     "The song",
+     12
+    ],
+    [
+     "The vibe",
+     10
+    ],
+    [
+     "The test",
+     0
+    ],
+    [
+     "The joke",
+     8
+    ]
+   ]
+  }
+ }
+}

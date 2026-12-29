@@ -1,0 +1,131 @@
+{
+ "episode": "S2 · Episode 01",
+ "song": "Snap",
+ "from": "Turin 2022",
+ "photo": "s201/photo.jpg",
+ "photoPos": "50% 30%",
+ "credit": "Photo: EBU / Nathan Reinds",
+ "photoH": 940,
+ "clips": {
+  "cargo": {
+   "head": "Where do the Post-its go?",
+   "quote": "Get rid of those pockets. They’re bothering me.",
+   "who": "john",
+   "word": "Pockets.",
+   "board": [
+    "NO",
+    "POCKETS",
+    "NO BAGS"
+   ],
+   "at": 2046.0,
+   "points": [
+    [
+     "Straight pants",
+     12
+    ],
+    [
+     "Post-its",
+     10
+    ],
+    [
+     "The wall",
+     8
+    ],
+    [
+     "Cargo pants",
+     0
+    ]
+   ]
+  },
+  "guitar": {
+   "head": "She was done with the guitar.",
+   "quote": "She just randomly decides to stop, in the middle of a passage.",
+   "who": "stafford",
+   "word": "Guitar.",
+   "board": [
+    "GUITAR",
+    "SOLO",
+    "CANCELED"
+   ],
+   "at": 1764.2,
+   "points": [
+    [
+     "The paper wall",
+     12
+    ],
+    [
+     "The vocals",
+     10
+    ],
+    [
+     "Fake instruments",
+     4
+    ],
+    [
+     "The guitar",
+     0
+    ]
+   ]
+  },
+  "titanic": {
+   "head": "Draw me like your French girls.",
+   "quote": "You did this in one take, Celine? Are you out of your mind?",
+   "who": "stafford",
+   "word": "Celine.",
+   "board": [
+    "ONE",
+    "TAKE",
+    "CELINE"
+   ],
+   "at": 894.8,
+   "points": [
+    [
+     "Celine",
+     12
+    ],
+    [
+     "Titanique",
+     10
+    ],
+    [
+     "One take",
+     8
+    ],
+    [
+     "Our Celine cards",
+     0
+    ]
+   ]
+  },
+  "wisc": {
+   "head": "Where is Wisconsin?",
+   "quote": "I can probably fill in 25, maybe even 30 of our 50 states.",
+   "who": "stafford",
+   "word": "Wisconsin.",
+   "board": [
+    "WHERE",
+    "IS",
+    "WISCO?"
+   ],
+   "at": 572.3,
+   "points": [
+    [
+     "Illinois",
+     12
+    ],
+    [
+     "Virginia",
+     10
+    ],
+    [
+     "30 states",
+     4
+    ],
+    [
+     "Wisconsin",
+     0
+    ]
+   ]
+  }
+ }
+}
