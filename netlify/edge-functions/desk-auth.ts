@@ -45,18 +45,19 @@ button:hover{background:#0f1660}
 </style></head><body>
 <main class="card">
 <img class="logo" src="/img/email-wordmark.png" alt="The American Delegation">
-<div class="stripe"><i></i><i></i><i></i></div>
-<p class="k">AUTHORIZED PERSONNEL ONLY</p>
+<p class="k" style="margin-top:22px">AUTHORIZED PERSONNEL ONLY</p>
 <h1>Delegation Desk</h1>
 <p class="s">Posts, episodes, guests and the kit, all in one place.</p>
 <form method="post" action="/desk/login">
 <label for="pw">Desk password</label>
+<input type="hidden" name="next" id="next">
 <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
 <p class="note">${note}</p>
 ${hint ? '<p class="hint">Hint: permanent</p>' : ""}
 <button type="submit">Open the desk</button>
 </form>
 <p class="foot">You stay signed in on this device for about a year.</p>
+<script>document.getElementById("next").value=location.hash||"";</script>
 </main></body></html>`;
 }
 
@@ -71,6 +72,10 @@ export default async (req: Request, context: Context) => {
   if (!pw) return new Response(page("The desk isn't set up yet."), { status: 503, headers: html });
   const t = await token(pw);
 
+  // Old signature links
+  if (/^\/desk\/signatures(\.html|\/)?$/.test(url.pathname)) {
+    return new Response(null, { status: 301, headers: { Location: "/desk/#signatures", "Cache-Control": "no-store" } });
+  }
   if (req.method === "POST" && url.pathname.replace(/\/$/, "") === "/desk/login") {
     const form = await req.formData();
     if (form.get("password") === pw) {
@@ -79,7 +84,7 @@ export default async (req: Request, context: Context) => {
         headers: {
           "X-Robots-Tag": "noindex, nofollow",
           "Cache-Control": "no-store",
-          Location: "/desk/",
+          Location: "/desk/" + (/^#[A-Za-z0-9\/_.-]{0,80}$/.test(String(form.get("next") || "")) ? String(form.get("next")) : ""),
           "Set-Cookie": `${COOKIE}=${t}; Path=/desk; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
         // (the miss counter expires on its own within a day)
         },
