@@ -528,12 +528,22 @@ function fillVals(g){const direct=g.type==="artist"&&g.to!=="team";const art=g.a
 function dayMD(g){return g.recDay?pd(g.recDay).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC"}):""}
 function fillHTML(html,g,marks){if(!g)return html;const F=fillVals(g);F.pre.forEach(([a,b])=>{html=html.split(a).join(b)});
  // "[Day], [Month Date]" means the recording day in booked/thank-you emails, the release day elsewhere
- const wrapv=(v,raw)=>v?(marks?`<span class="fv">${escH(v)}</span>`:escH(v)):raw;
- const relMD=g.rel?pd(g.rel).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC"}):"";
- html=html.replace(/booked for \[Day\], \[Month Date\]/g,()=>"booked for "+wrapv(dayMD(g),"[Day], [Month Date]"));
- html=html.replace(/the final on \[Month Date\]/g,()=>"the final on "+wrapv(g.finalDate?fmtMD(g.finalDate):"","[Month Date]"));
- html=html.replace(/\[Day\], \[Month Date\]/g,()=>wrapv(relMD,"[Day], [Month Date]"));
- return html.replace(/\[([^\]<>]{1,80})\]/g,(m,k)=>{const v=F.map[k];if(v)return marks?`<span class="fv">${escH(v)}</span>`:escH(v);return marks?`<span class="blank">[${k}]</span>`:m})}
+ const sp=(k,v,raw)=>v?(marks?`<span class="fv" data-k="${escH(k)}" data-r="${escH(raw)}">${escH(v)}</span>`:escH(v)):(marks?`<span class="blank" data-k="${escH(k)}" data-r="${escH(raw)}">${escH(raw)}</span>`:raw);
+ html=html.replace(/booked for \[Day\], \[Month Date\]/g,()=>"booked for "+sp("@rec",kVal(g,"@rec",F),"[Day], [Month Date]"));
+ html=html.replace(/the final on \[Month Date\]/g,()=>"the final on "+sp("@final",kVal(g,"@final",F),"[Month Date]"));
+ html=html.replace(/\[Day\], \[Month Date\]/g,()=>sp("@rel",kVal(g,"@rel",F),"[Day], [Month Date]"));
+ return html.replace(/\[([^\]<>]{1,80})\]/g,(m,k)=>sp(k,F.map[k],m))}
+function kVal(g,k,F){F=F||fillVals(g);if(k==="@rec")return dayMD(g);if(k==="@final")return g.finalDate?fmtMD(g.finalDate):"";
+ if(k==="@rel")return g.rel?pd(g.rel).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC"}):"";return F.map[k]||""}
+// Edited emails keep up with the guest's details: every fill-in remembers which detail it came from
+function refreshEdited(saved,g,tplHTML){const d=document.createElement("div");d.innerHTML=saved;const F=fillVals(g);
+ let sp=[...d.querySelectorAll(".fv,.blank")];
+ if(sp.length&&!sp.some(x=>x.dataset.k)){const f=document.createElement("div");f.innerHTML=fillHTML(tplHTML,g,true);const fs=[...f.querySelectorAll(".fv,.blank")];
+  if(fs.length===sp.length)sp.forEach((x,i)=>{x.dataset.k=fs[i].dataset.k;x.dataset.r=fs[i].dataset.r});else return saved}
+ sp.forEach(x=>{if(!x.dataset.k)return;const v=kVal(g,x.dataset.k,F);if(v){x.className="fv";x.textContent=v}else{x.className="blank";x.textContent=x.dataset.r||("["+x.dataset.k+"]")}});
+ return d.innerHTML}
+function subjVals(g){const F=fillVals(g);return Object.assign({},F.map)}
+function refreshSubj(sv,oldv,g){if(!oldv)return sv;const nv=subjVals(g);Object.keys(nv).sort((a,b)=>(oldv[b]||"").length-(oldv[a]||"").length).forEach(k=>{const o=oldv[k],n=nv[k];if(o&&n&&o!==n&&o.length>1)sv=sv.split(o).join(n)});return sv}
 function fillText(s,g){if(!g)return s;const tmp=document.createElement("div");tmp.innerHTML=fillHTML(escH(s),g,false);return tmp.textContent}
 function plainify(html){const d=document.createElement("div");d.innerHTML=html;const td=d.querySelector('td[style*="16px 32px 28px"]');if(!td)return html;return '<div style="font-family:Helvetica, Arial, sans-serif;font-size:16px;line-height:1.55;color:#1E2147;padding:16px 18px;max-width:600px">'+td.innerHTML+'</div>'}
 function tplsFor(type,friend){const all=TPL.map((t,i)=>Object.assign({i},t));
@@ -557,13 +567,14 @@ function composer(g){const G=V.g;const ts=tplsFor(g.type,!!g.friend);if(G.tab>=t
  c.append(h("div",{class:"ghd"},h("span",{class:"ini",style:"background:"+gColor(g)},initials(g.name)),h("div",{style:"min-width:0"},h("b",{},g.name),h("small",{},[GTYPES[g.type]+(g.friend&&g.type!=="artist"?" · friend":""),g.song||g.ep,g.rel?"out "+fmtS(g.rel):""].filter(Boolean).join(" · "))),h("span",{class:"stt "+gStat(g)},gStat(g))));
  c.append(h("div",{class:"tabs"},...ts.map((x,j)=>h("button",{class:j===G.tab?"on":"",onclick:()=>{G.tab=j;rGuests()}},x.title.replace(/^The ask: .*/,"The ask").replace(/^Rundown: .*/,"Rundown")))));
  c.append(h("div",{class:"mt",style:"margin:-6px 0 12px"},t.when));
- const sv=S.emails[key+":subj"];const subj=h("input",{value:sv!=null?sv:fillText(t.subj,g),"aria-label":"Subject",oninput:e=>{debounce("s"+key,()=>put("emails",key+":subj",e.target.value),500);meta&&meta()}});let meta;
+ let sv=S.emails[key+":subj"];if(sv!=null){const ov=S.emails[key+":sv"];const nsv=refreshSubj(sv,ov,g);if(nsv!==sv){sv=nsv;put("emails",key+":subj",sv)}if(JSON.stringify(ov)!==JSON.stringify(subjVals(g)))put("emails",key+":sv",subjVals(g))}
+ const subj=h("input",{value:sv!=null?sv:fillText(t.subj,g),"aria-label":"Subject",oninput:e=>{debounce("s"+key,()=>{put("emails",key+":subj",e.target.value);put("emails",key+":sv",subjVals(g))},500);meta&&meta()}});let meta;
  c.append(h("div",{class:"subj"},h("span",{},"SUBJECT"),subj,(()=>{const b=h("button",{class:"btn sm o",onclick:()=>copyText(subj.value,"Subject")},"Copy");gate.push(b);return b})()));
- const saved=S.emails[key];const em=h("div",{class:"em"});const inner=h("div",{contenteditable:"true",spellcheck:"true",html:saved!=null?saved:fillHTML(t.html,g,true)});
+ let saved=S.emails[key];if(saved!=null){const fresh=refreshEdited(saved,g,t.html);if(fresh!==saved){saved=fresh;put("emails",key,saved)}}const em=h("div",{class:"em"});const inner=h("div",{contenteditable:"true",spellcheck:"true",html:saved!=null?saved:fillHTML(t.html,g,true)});
  inner.addEventListener("input",()=>debounce(key,()=>{put("emails",key,inner.innerHTML);meta()},600));em.append(inner);c.append(em);
  const info=h("div",{class:"edits"});meta=()=>{info.textContent="";const n=(inner.innerText.match(/\[[^\]\n]{1,80}\]/g)||[]).length+(subj.value.match(/\[[^\]]{1,80}\]/g)||[]).length;
   gate.forEach(b=>{b.disabled=n>0;b.title=n?"Fill in the brackets first":""});
-  info.append(n?`${n} thing${n===1?"":"s"} left to fill in (in red). Copying unlocks when they’re done.`:"Ready to send.");if(S.emails[key]!=null||S.emails[key+":subj"]!=null)info.append(h("span",{},"Edited."),h("button",{onclick:()=>{put("emails",key,null);put("emails",key+":subj",null);rGuests();toast("Back to the template")}},"Reset to template"))};meta();c.append(info);
+  info.append(n?`${n} thing${n===1?"":"s"} left to fill in (in red). Copying unlocks when they’re done.`:"Ready to send.");if(S.emails[key]!=null||S.emails[key+":subj"]!=null)info.append(h("span",{},"Edited."),h("button",{onclick:()=>{put("emails",key,null);put("emails",key+":subj",null);put("emails",key+":sv",null);rGuests();toast("Back to the template")}},"Reset to template"))};meta();c.append(info);
  const nextStat={"To ask":"Asked","Asked":"Booked","Booked":"Recorded","Recorded":"Released"}[gStat(g)];
  const b1=h("button",{class:"btn",onclick:()=>copyEmail(inner)},"Copy email"),b2=h("button",{class:"btn o",onclick:()=>copyText(subj.value,"Subject")},"Copy subject"),b3=nextStat?h("button",{class:"btn o",onclick:()=>{setG(g,"status",nextStat);toast("Marked as "+nextStat.toLowerCase());rGuests()}},"Mark as "+nextStat.toLowerCase()):"";
  gate.push(b1,b2);if(b3&&t.step===1)gate.push(b3);c.append(h("div",{class:"btns",style:"max-width:560px"},b1,b2,b3));meta();
