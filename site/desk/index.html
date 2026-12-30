@@ -201,6 +201,7 @@ button.save{position:relative;overflow:hidden}button.save.loading{background:lin
  .strip .bar1{height:4px;width:18px;margin:4px auto 0;border-radius:2px;display:flex;gap:2px;justify-content:center}.strip .bar1 i{flex:1;border-radius:2px;background:var(--red)}.strip .bar1 i.Story{background:var(--blue)}.strip .bar1 i.Feed,.strip .bar1 i.Carousel{background:var(--navy)}.strip .bar1 i.Episode{background:var(--gold)}
  .strip .on{background:var(--navy);color:#fff}.strip .on small{color:var(--soft)}.strip .tdy b{color:var(--red)}.strip .on.tdy b{color:#fff}
  .mlist{display:block!important}
+ .mon .lf{display:none}.mon .ls{display:inline}
  .mon{gap:4px}.mon .c{min-height:64px;padding:6px;font-size:12px}.mon .lab{font-size:10px;padding:2px 4px}.mon .h{font-size:10.5px;padding:0 2px}
  .seg button{padding:7px 10px}
  .gl{width:100%}
@@ -211,7 +212,7 @@ button.save{position:relative;overflow:hidden}button.save.loading{background:lin
  .eps-wrap.has .eps{display:none}.eps-wrap:not(.has) .epdet{display:none}
  .toast{bottom:calc(96px + var(--sab))}
 }
-.mlist{display:none}
+.mlist{display:none}.ls{display:none}
 .hidden{display:none!important}
 </style></head><body>
 <div class="app" id="app">
@@ -475,9 +476,19 @@ function openPost(r){let vi=0;const body=h("div");
   if(!r.v.length&&!r.stick)body.append(h("div",{class:"empty"},"Art for this one comes in the batch for its week."))};
  draw();openDrawer(head,[body])}
 /* ---------- EPISODES ---------- */
-function rEps(){const el=document.getElementById("v-episodes");el.textContent="";const t=today(),E=V.eps;
+function rEps(){const el=document.getElementById("v-episodes");el.textContent="";const t=today(),E=V.eps;if(!E.m)E.m=addMonth(EPS.find(e=>e.d>=t)?.d||t,0);
  const f=E.filter;const list=EPS.filter(e=>f==="all"||(f==="upcoming"?e.d>=addD(t,-1)||stepsDone(e)<STEPS.length:e.d<t));
- el.append(h("div",{class:"hdr"},h("div",{},h("h1",{},"Episodes"),h("p",{class:"sub"},"Season 2. Seven steps from script to the last Reel.")),h("div",{class:"seg"},...[["upcoming","Upcoming"],["released","Released"],["all","All"]].map(([k,l])=>h("button",{class:f===k?"on":"",onclick:()=>{E.filter=k;rEps()}},l)))));
+ el.append(h("div",{class:"hdr"},h("div",{},h("h1",{},"Episodes"),h("p",{class:"sub"},"Season 2. Seven steps from script to the last Reel.")),h("div",{class:"ctl"},f==="cal"?h("div",{class:"ctl"},h("button",{class:"ib","aria-label":"Previous month",onclick:()=>{E.m=addMonth(E.m,-1);rEps()}},"‹"),h("b",{style:"font:700 15px var(--b);min-width:130px;text-align:center"},pd(E.m).toLocaleDateString("en-US",{month:"long",year:"numeric",timeZone:"UTC"})),h("button",{class:"ib","aria-label":"Next month",onclick:()=>{E.m=addMonth(E.m,1);rEps()}},"›")):"",h("div",{class:"seg"},...[["upcoming","Upcoming"],["released","Released"],["all","All"],["cal","Calendar"]].map(([k,l])=>h("button",{class:f===k?"on":"",onclick:()=>{E.filter=k;rEps()}},l))))));
+ if(f==="cal"){const first=E.m,start=mon(first),m0=pd(first).getUTCMonth();
+  const g=h("div",{class:"mon"},...["MON","TUE","WED","THU","FRI","SAT","SUN"].map(x=>h("div",{class:"h"},x)));
+  for(let i=0;i<42;i++){const d=addD(start,i);if(i===35&&pd(d).getUTCMonth()!==m0)break;const es=EPS.filter(e=>e.d===d);
+   const c=h("div",{class:"c"+(pd(d).getUTCMonth()!==m0?" o":"")+(d===t?" t":""),style:"cursor:default"},pd(d).getUTCDate());
+   es.forEach(e=>{const n=stepsDone(e);c.append(h("button",{class:"lab"+(e.n==="B"||e.n==="S"?" bn":""),style:"border:0;width:100%;text-align:left;cursor:pointer",title:e.title,onclick:()=>{E.filter="upcoming";E.sel=e.id;go("episodes/"+e.id)}},h("span",{class:"lf"},(/^\d/.test(e.n)?e.n+" · ":"")+e.title),h("span",{class:"ls"},e.n)),h("div",{class:"bar"+(n===STEPS.length?" all":""),style:"margin:4px 0 0;gap:2px"},...STEPS.map(([k])=>h("i",{class:epState(e)[k]?"d":"",style:"width:auto;flex:1;height:5px"}))))});
+   if(NOTES[d])c.title=NOTES[d];g.append(c)}
+  el.append(g);
+  const ms=EPS.filter(e=>pd(e.d).getUTCMonth()===m0&&pd(e.d).getUTCFullYear()===pd(first).getUTCFullYear());
+  if(ms.length){const l=h("div",{class:"card lst mlist",style:"margin-top:14px"});ms.forEach(e=>l.append(h("button",{class:"li",onclick:()=>{E.filter="upcoming";E.sel=e.id;go("episodes/"+e.id)}},h("div",{class:"tm"},pd(e.d).getUTCDate()+"",h("small",{},DOW[wd(e.d)])),h("div",{style:"flex:1;min-width:0"},h("div",{class:"tt"},(/^\d/.test(e.n)?"Ep "+e.n+" · ":e.n==="B"?"Bonus · ":"Special · ")+e.title),h("div",{class:"sm"},stepsDone(e)+" of "+STEPS.length+" done")))));el.append(l)}
+  return}
  const sel=EPS.find(e=>e.id===E.sel);
  const wrap=h("div",{class:"cols eps-wrap"+(sel&&R.sub?" has":"")});
  const box=h("div",{class:"card eps"});
