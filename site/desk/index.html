@@ -214,7 +214,7 @@ button.save{position:relative;overflow:hidden}button.save.loading{background:lin
 }
 .mlist{display:none}.ls{display:none}
 .hidden{display:none!important}
-</style></head><body>
+.subj input.sblank{color:#C4202A;text-decoration:underline dotted #F5313C;text-underline-offset:3px;background:#FDEBEC}</style></head><body>
 <div class="app" id="app">
 <aside class="side">
  <img class="logo" src="/img/email-wordmark.png" alt="The American Delegation">
@@ -532,7 +532,7 @@ function fillHTML(html,g,marks){if(!g)return html;const F=fillVals(g);F.pre.forE
  html=html.replace(/booked for \[Day\], \[Month Date\]/g,()=>"booked for "+sp("@rec",kVal(g,"@rec",F),"[Day], [Month Date]"));
  html=html.replace(/the final on \[Month Date\]/g,()=>"the final on "+sp("@final",kVal(g,"@final",F),"[Month Date]"));
  html=html.replace(/\[Day\], \[Month Date\]/g,()=>sp("@rel",kVal(g,"@rel",F),"[Day], [Month Date]"));
- html=html.replace(/\[([^\]<>]{1,80})\]/g,(m,k)=>sp(k,F.map[k],m));
+ html=html.replace(/\[([^\]<>]{1,240})\]/g,(m,k)=>sp(k,F.map[k],m));
  return html.replace(/\u0001(\d+)\u0002/g,(m,i)=>out[+i])}
 function kVal(g,k,F){F=F||fillVals(g);if(k==="@rec")return dayMD(g);if(k==="@final")return g.finalDate?fmtMD(g.finalDate):"";
  if(k==="@rel")return g.rel?pd(g.rel).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC"}):"";return F.map[k]||""}
@@ -573,7 +573,7 @@ function composer(g){const G=V.g;const ts=tplsFor(g.type,!!g.friend);if(G.tab>=t
  c.append(h("div",{class:"subj"},h("span",{},"SUBJECT"),subj,(()=>{const b=h("button",{class:"btn sm o",onclick:()=>copyText(subj.value,"Subject")},"Copy");gate.push(b);return b})()));
  let saved=S.emails[key];if(saved!=null){const fresh=refreshEdited(saved,g,t.html);if(fresh!==saved){saved=fresh;put("emails",key,saved)}}const em=h("div",{class:"em"});const inner=h("div",{contenteditable:"true",spellcheck:"true",html:saved!=null?saved:fillHTML(t.html,g,true)});
  inner.addEventListener("input",()=>debounce(key,()=>{put("emails",key,inner.innerHTML);meta()},600));em.append(inner);c.append(em);
- const info=h("div",{class:"edits"});meta=()=>{info.textContent="";const n=(inner.innerText.match(/\[[^\]\n]{1,80}\]/g)||[]).length+(subj.value.match(/\[[^\]]{1,80}\]/g)||[]).length;
+ const info=h("div",{class:"edits"});meta=()=>{info.textContent="";const nb=(inner.innerText.match(/\[[^\]\n]{1,240}\]/g)||[]).length,ns=(subj.value.match(/\[[^\]]{1,240}\]/g)||[]).length;subj.classList.toggle("sblank",ns>0);const n=nb+ns;
   gate.forEach(b=>{b.disabled=n>0;b.title=n?"Fill in the brackets first":""});
   info.append(n?`${n} thing${n===1?"":"s"} left to fill in (in red). Copying unlocks when they’re done.`:"Ready to send.");if(S.emails[key]!=null||S.emails[key+":subj"]!=null)info.append(h("span",{},"Edited."),h("button",{onclick:()=>{put("emails",key,null);put("emails",key+":subj",null);put("emails",key+":sv",null);rGuests();toast("Back to the template")}},"Reset to template"))};meta();c.append(info);
  const nextStat={"To ask":"Asked","Asked":"Booked","Booked":"Recorded","Recorded":"Released"}[gStat(g)];
@@ -605,7 +605,7 @@ function details(g){const box=h("div",{class:"rail gdet",style:"width:290px"});c
 function addGuest(){const id="g"+Date.now().toString(36);put("guestlist",id,{name:"New guest",greet:"",type:"regular",status:"To ask"});V.g.sel=id;V.g.tab=0;go("guests/"+id)}
 function emailsView(el){const G=V.g;const wrap=h("div",{});
  wrap.append(h("div",{class:"tabs"},...Object.entries(GTYPES).map(([k,l])=>h("button",{class:G.tkind===k?"on":"",onclick:()=>{G.tkind=k;rGuests()}},l)),G.tkind!=="artist"?h("button",{class:G.tf?"on":"",style:"margin-left:8px",onclick:()=>{G.tf=!G.tf;rGuests()}},G.tf?"✓ Friend versions":"Friend versions"):""));
- tplsFor(G.tkind,!!G.tf).forEach(t=>{const inner=h("div",{html:t.html});wrap.append(h("div",{class:"card",style:"padding:18px;margin-bottom:16px"},
+ tplsFor(G.tkind,!!G.tf).forEach(t=>{const inner=h("div",{html:t.html.replace(/\[([^\]<>]{1,240})\]/g,m=>`<span class="blank">${m}</span>`)});wrap.append(h("div",{class:"card",style:"padding:18px;margin-bottom:16px"},
   h("div",{class:"ghd",style:"margin-bottom:6px"},h("div",{style:"flex:1;min-width:0"},h("b",{},t.title),h("small",{},t.when)),h("button",{class:"btn sm o",onclick:()=>copyText(t.subj,"Subject")},"Copy subject"),h("button",{class:"btn sm",onclick:()=>copyEmail(inner)},"Copy email")),
   h("div",{class:"subj"},h("span",{},"SUBJECT"),h("b",{style:"font-size:14px"},t.subj)),h("div",{class:"em"},inner)))});
  el.append(wrap)}
