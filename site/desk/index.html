@@ -528,11 +528,12 @@ function fillVals(g){const direct=g.type==="artist"&&g.to!=="team";const art=g.a
 function dayMD(g){return g.recDay?pd(g.recDay).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC"}):""}
 function fillHTML(html,g,marks){if(!g)return html;const F=fillVals(g);F.pre.forEach(([a,b])=>{html=html.split(a).join(b)});
  // "[Day], [Month Date]" means the recording day in booked/thank-you emails, the release day elsewhere
- const sp=(k,v,raw)=>v?(marks?`<span class="fv" data-k="${escH(k)}" data-r="${escH(raw)}">${escH(v)}</span>`:escH(v)):(marks?`<span class="blank" data-k="${escH(k)}" data-r="${escH(raw)}">${escH(raw)}</span>`:raw);
+ const out=[];const sp=(k,v,raw)=>{out.push(v?(marks?`<span class="fv" data-k="${escH(k)}" data-r="${escH(raw)}">${escH(v)}</span>`:escH(v)):(marks?`<span class="blank" data-k="${escH(k)}" data-r="${escH(raw)}">${escH(raw)}</span>`:raw));return "\u0001"+(out.length-1)+"\u0002"};
  html=html.replace(/booked for \[Day\], \[Month Date\]/g,()=>"booked for "+sp("@rec",kVal(g,"@rec",F),"[Day], [Month Date]"));
  html=html.replace(/the final on \[Month Date\]/g,()=>"the final on "+sp("@final",kVal(g,"@final",F),"[Month Date]"));
  html=html.replace(/\[Day\], \[Month Date\]/g,()=>sp("@rel",kVal(g,"@rel",F),"[Day], [Month Date]"));
- return html.replace(/\[([^\]<>]{1,80})\]/g,(m,k)=>sp(k,F.map[k],m))}
+ html=html.replace(/\[([^\]<>]{1,80})\]/g,(m,k)=>sp(k,F.map[k],m));
+ return html.replace(/\u0001(\d+)\u0002/g,(m,i)=>out[+i])}
 function kVal(g,k,F){F=F||fillVals(g);if(k==="@rec")return dayMD(g);if(k==="@final")return g.finalDate?fmtMD(g.finalDate):"";
  if(k==="@rel")return g.rel?pd(g.rel).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC"}):"";return F.map[k]||""}
 // Edited emails keep up with the guest's details: every fill-in remembers which detail it came from
